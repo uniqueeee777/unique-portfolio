@@ -205,3 +205,53 @@
   #portfolio-print-root #pdf-education .pdf-campus-heading{margin-bottom:6px !important;}
   #portfolio-print-root #pdf-education .pdf-campus-card{padding:7px 12px !important;}
 }
+
+
+/* FINAL 2026 PRINT QA — synchronize 01–08, protect captions and fit both writing columns. */
+@media print {
+ #portfolio-print-root .sheet {background:
+   radial-gradient(ellipse 35% 39% at 92% 92%,rgba(120,239,202,.10),transparent 90%),
+   radial-gradient(ellipse 24% 30% at 4% 9%,rgba(104,188,243,.075),transparent 95%),
+   #fff !important;}
+ /* Captions no longer clipped by a fixed 23px allocation. Images flex into remaining height. */
+ #portfolio-print-root .teach-photos figure {display:flex!important;flex-direction:column!important;overflow:hidden!important;min-width:0!important;min-height:0!important;}
+ #portfolio-print-root .teach-photos img {height:0!important;flex:1 1 auto!important;min-height:0!important;object-fit:cover!important;}
+ #portfolio-print-root .teach-photos figcaption {flex:0 0 auto!important;min-height:0!important;height:auto!important;
+    padding:4px 5px 5px!important;white-space:normal!important;overflow:visible!important;
+    font-size:9.2px!important;line-height:1.31!important;overflow-wrap:break-word!important;}
+ /* Five research projects in one column; three articles + two manuscripts in the other. */
+ #portfolio-print-root #pdf-publications-compact .sheet-h2{margin:7px 0 9px!important;font-size:32px!important}
+ #portfolio-print-root #pdf-publications-compact .sheet-lead{font-size:11.2px!important;line-height:1.4!important;margin-bottom:7px!important}
+ #portfolio-print-root #pdf-publications-compact .pdf-writing-layout {margin-top:9px!important;gap:13px!important}
+ #portfolio-print-root #pdf-publications-compact .pdf-writing-column{min-height:0!important;height:133mm!important;padding:13px 17px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-writing-kicker{font-size:10.4px!important;margin-bottom:4px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-research-item{padding:6px 0 7px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-research-item h3{font-size:13px!important;line-height:1.24!important;margin:3px 0 3px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-research-item p{font-size:10.1px!important;line-height:1.3!important;margin:0!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-work-meta{font-size:9.3px!important;line-height:1.2!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-writing-note{font-size:9.4px!important;line-height:1.3!important;margin-top:4px!important;padding-top:4px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-article-item{padding:6px 0 7px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-article-item h3{font-size:13px!important;line-height:1.25!important;margin:3px 0!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-article-meta{font-size:9.4px!important;line-height:1.3!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-current-kicker{margin-top:9px!important;border-top:1px solid #d8e9ef;padding-top:11px!important;}
+ #portfolio-print-root #pdf-publications-compact .pdf-current-item{padding:5px 0 8px;border-top:1px solid #d9e9f0;}
+ #portfolio-print-root #pdf-publications-compact .pdf-current-item h3{font-size:12.6px!important;line-height:1.25!important;margin:2px 0 5px!important;color:#153d63;}
+ /* Contact: six links, organic invitation, the same content as the interactive page. */
+ #portfolio-print-root #pdf-contact .contact-layout{grid-template-columns:1.03fr .97fr!important;gap:20px!important;
+  background:radial-gradient(ellipse at 12% 48%,rgba(183,229,246,.19),transparent 61%),radial-gradient(ellipse at 86% 95%,rgba(149,244,210,.13),transparent 51%)}
+ #portfolio-print-root #pdf-contact .contact-title{font-size:57px!important;line-height:1.08!important;letter-spacing:-.065em!important;margin:15px 0!important;}
+ #portfolio-print-root #pdf-contact .contact-title em{font-style:normal;color:#268f76!important;}
+ #portfolio-print-root #pdf-contact .contact-copy{font-size:12.8px!important;line-height:1.55!important;max-width:93%;}
+ #portfolio-print-root #pdf-contact .pdf-contact-collab{margin-top:17px;padding:13px 14px 12px 17px;border-radius:25px 13px 23px 13px;
+  background:radial-gradient(ellipse at 50% 48%,rgba(210,250,231,.68),rgba(230,251,246,.28) 68%,transparent);border-left:2px solid #56c29b;}
+ #portfolio-print-root #pdf-contact .pdf-collab-kicker{font-size:9.6px;font-weight:900;letter-spacing:.09em;color:#297e6f;}
+ #portfolio-print-root #pdf-contact .pdf-contact-collab p{font-size:11.1px;line-height:1.55;color:#4d7889;margin:8px 0 0;}
+ #portfolio-print-root #pdf-contact .pdf-contact-collab strong{color:#287b6a}
+ #portfolio-print-root #pdf-contact .contact-dots{margin-top:18px!important;}
+ #portfolio-print-root #pdf-contact .contact-panel{padding:19px 23px!important;background:linear-gradient(155deg,#003b8b,#2760a5 58%,#008fc8)!important;}
+ #portfolio-print-root #pdf-contact .contact-panel .overline{font-size:10px!important;}
+ #portfolio-print-root #pdf-contact .contact-link{padding:7px 0!important;gap:11px!important;}
+ #portfolio-print-root #pdf-contact .contact-link strong{font-size:9.5px!important;}
+ #portfolio-print-root #pdf-contact .contact-link a{font-size:12px!important;}
+ #portfolio-print-root #pdf-contact .signature{font-size:19px!important;margin-top:14px!important;}
+}

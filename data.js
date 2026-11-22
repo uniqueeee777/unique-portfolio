@@ -23,6 +23,8 @@ window.PORTFOLIO_DATA = {
     email: "uresiloy@gmail.com",
     linkedin: "https://www.linkedin.com/in/unique-desyrre-a-resiloy/",
     github: "https://github.com/uniqueeee777",
+    googleScholar: "https://scholar.google.com/citations?user=_VwROn8AAAAJ&hl=en",
+    instagram: "https://www.instagram.com/uniquedsyrre/?hl=en",
     tableau: "https://public.tableau.com/app/profile/unique.resiloy/vizzes", 
     cv: "assets/Unique Desyrre A. Resiloy-CVupdate.pdf"
   },
@@ -354,6 +356,7 @@ review: [
     venue: "Parameter: Jurnal Matematika, Statistika dan Terapannya",
     description: "A comparative evaluation of topic representations for analyzing human trafficking news in East Nusa Tenggara, with attention to geographic and socioeconomic contexts.",
     stage: "Submitted on 20 November 2026 — awaiting editorial update.",
+    visual: "topic-network",
     portfolioTitle: "Topic modeling of human trafficking news in NTT",
     portfolioSummary: "Comparing topic-modeling approaches for geographic and socioeconomic analysis of human trafficking news.",
     stageLabel: "Submitted · Parameter"
@@ -361,15 +364,28 @@ review: [
 ],
     progress: [
       {
+      short: "Stability-Driven Evaluation for Appliance Energy Estimation",
+      title: "Stability-Driven Evaluation of Machine Learning Models for Appliance Energy Estimation",
+      kind: "MACHINE LEARNING RESEARCH",
+      venue: "Appliance energy estimation · Model stability",
+      description: "A comparative evaluation of machine learning models for appliance energy estimation, examining predictive accuracy, resampling stability, and model consistency.",
+      stage: "Research and manuscript development in progress.",
+      visual: "energy-series",
+      portfolioTitle: "Stability-driven appliance energy estimation",
+      portfolioSummary: "Evaluating predictive accuracy, resampling stability, and model consistency in machine learning.",
+      stageLabel: "Research & Manuscript Development"
+      },
+      {
         short: "Understanding Workforce Skills Development",
         title: "Understanding Workforce Skills Development Through Statistical Methods: A Systematic Review and Future Research Agenda",
         kind: "SYSTEMATIC LITERATURE REVIEW",
         venue: "Workforce skills research · 118 empirical studies",
         description: "A systematic review examining what statistical research can establish about workforce skills, their development, and how they are used at work.",
         stage: "Manuscript revision following an editorial decision.",
+        visual: "workforce-evidence",
         portfolioTitle: "Workforce skills: A review of statistical evidence",
-        portfolioSummary: "Reviewing methods and findings across 118 studies on workforce skills and development.",
-        stageLabel: "Manuscript revision"
+        portfolioSummary: "Reviewing methods and findings across 118 studies on workforce skills development.",
+        stageLabel: "Manuscript Revision"
       },
       {
         short: "Stability-Aware Model Selection for Multi-View Clustering",
@@ -378,15 +394,51 @@ review: [
         venue: "Multi-view clustering · Food security in Eastern Indonesia",
         description: "A study evaluating internal clustering quality and resampling stability, followed by an application to food, climate, and accessibility indicators.",
         stage: "Research and manuscript development in progress.",
+        visual: "multiview-clusters",
         portfolioTitle: "Stability in multi-view clustering for food security",
         portfolioSummary: "Studying clustering quality and resampling stability in food-security applications.",
-        stageLabel: "Research development"
-      }
+        stageLabel: "Research & Manuscript Development"
+      },
+      {
+      short: "Research on the 1999 East Timor Referendum",
+      title: "Academic Research on the 1999 East Timor Referendum and Its Consequences",
+      kind: "STRUCTURED BIBLIOMETRIC REVIEW",
+      venue: "Academic literature · Scopus · 2000–2026",
+      description: "A structured bibliometric and thematic review examining academic research on the 1999 East Timor referendum and its consequences.",
+      stage: "Research development in progress.",
+      visual: "timor-timeline",
+      portfolioTitle: "Research on the 1999 East Timor referendum",
+      portfolioSummary: "A structured review of 47 Scopus documents examining scholarly themes and the consequences of the 1999 referendum.",
+      stageLabel: "Research Development"
+     }
     ]
   },
 
   // Article image URLs were checked against the linked publishers in Nov 2026.
   // Browser-only code cannot reliably scrape og:image for NEW links due to CORS.
+  currentWriting: [
+  {
+    type: "WRITING PROJECT",
+    topic: "climate",
+    short: "Murah di Kasir, Mahal di Keran: Menstruasi dan Krisis Iklim",
+    title: "Murah di Kasir, Mahal di Keran: Menstruasi dan Krisis Iklim",
+    summary: "An NLP-based analysis of 96 news and opinion articles examining menstrual equity, water access, and climate vulnerability.",
+    chips: ["96 articles", "NLP", "NMF Topic Modeling"],
+    stage: "Submitted · Awaiting editorial update",
+    note: "Not publicly available yet. A reading link will be added after publication."
+  },
+  {
+    type: "WRITING PROJECT",
+    topic: "protest",
+    short: "Kita Hafal Simbol Protes, tapi Tuntutan Kemarin Sudah Sampai Mana?",
+    title: "Kita Hafal Simbol Protes, tapi Tuntutan Kemarin Sudah Sampai Mana?",
+    summary: "A text-based analysis of 2,508 news articles examining protest demands, government responses, and signs of policy follow-up.",
+    chips: ["2,508 articles", "News Analysis", "Policy Response"],
+    stage: "Submitted · Awaiting editorial update",
+    note: "Not publicly available yet. A reading link will be added after publication."
+  }
+],
+
   articles: [
     {
       publisher: "Floresa",

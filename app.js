@@ -34,11 +34,13 @@
       arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
       book:'<path d="M12 7c-2.6-2-5.3-2.5-9-2v13c4-.4 6.5.1 9 2 2.5-1.9 5-2.4 9-2V5c-3.7-.5-6.4 0-9 2Z"/><path d="M12 7v13"/>',
       newspaper:'<rect x="4" y="3" width="15" height="18" rx="2"/><path d="M8 8h7M8 12h7M8 16h4M1 7v13"/>',
+      scholar:'<path d="M2 10.2 12 4l10 6.2-10 6.2-10-6.2Z"/><path d="M6 13v4.3c3.7 3.1 8.3 3.1 12 0V13M22 10v6"/>',
+      instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/>',
       location:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'
     };
     return `<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${p[kind]||p.social}</svg>`;
   };
-  const contactRow = (name,value,target) => `<div class="contact-row"><span class="contact-symbol">${icon(name==='Email'?'email':'social')}</span><div><div class="contact-label">${esc(name)}</div>${validLink(target)?`<a href="${esc(target)}" ${target.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${esc(value)} ↗</a>`:`<span>${esc(value)}</span>`}</div></div>`;
+  const contactRow = (name,value,target) => `<div class="contact-row"><span class="contact-symbol">${icon(name==='Email'?'email':name==='Google Scholar'?'scholar':name==='Instagram'?'instagram':'social')}</span><div><div class="contact-label">${esc(name)}</div>${validLink(target)?`<a href="${esc(target)}" ${target.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${esc(value)} ↗</a>`:`<span>${esc(value)}</span>`}</div></div>`;
   const researchGraphic = index => {
     if (index === 0) return `<svg class="research-svg" viewBox="0 0 560 290" role="img" aria-label="Illustrative sentiment chart layout; not real study data">
       <defs><linearGradient id="sentgrad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#008FD1"/><stop offset="1" stop-color="#00CEC8"/></linearGradient></defs>
@@ -57,7 +59,7 @@
   };
   const graphicPlaceholder = (label, detail='Add your own photo or research image') => `<div class="media-placeholder"><div class="placeholder-symbol" aria-hidden="true"><span></span><span></span><span></span></div><strong>${esc(label)}</strong><span>${esc(detail)}</span></div>`;
   const photo = (src,label) => safeImg(src) ? `<img class="media-image" src="${esc(src)}" loading="lazy" alt="${esc(label)}" />` : graphicPlaceholder(label);
-  
+
 function renderCover() {
   const p = data.profile;
 
@@ -175,7 +177,7 @@ function renderCover() {
     return `<section class="slide" id="about">${heading('A bit about me', '01 / PROFILE')}
       <div class="about-grid">
         <article class="glass-panel about-copy"><div class="small-heading">MY BACKGROUND</div><div class="about-paras">${paras(p.about)}</div></article>
-        <aside class="about-side">        
+        <aside class="about-side">
 <div class="mini-panel statement-panel">
   <div class="mini-overline">BEYOND THE NUMBERS</div>
   <div class="statement-icon">✦</div>
@@ -196,7 +198,7 @@ function renderCover() {
       </div>
     </section>`;
   }
-  
+
 
 
 function renderEducation() {
@@ -859,8 +861,8 @@ function renderExperience(i) {
      function renderPublications() {
     return `
     <section class="slide pw-slide" id="publications">
-      ${heading('Publications & Writing', '06 / WRITING PORTFOLIO')}
-      <p class="pw-intro">Research papers and articles I've written, from academic journals to stories built around data and public issues.</p>
+      <div class="section-heading pw-hero-heading"><div class="section-topline"><span class="section-label">06 / WRITING PORTFOLIO</span><span class="section-rule"></span></div><h2 class="section-title pw-hero-title">Publications<span class="pw-hero-second">&amp; Writing<span class="pw-hero-dot">.</span></span></h2></div>
+      <p class="pw-intro">Research papers and stories built around data and public issues.</p>
       <div class="pw-cards">
         <article class="pw-card pw-card-science">
           <div class="pw-card-head">
@@ -868,7 +870,7 @@ function renderExperience(i) {
             <span class="pw-card-note">RESEARCH / JOURNALS</span>
           </div>
           <h3>Scientific Publications</h3>
-          <p>Journal and conference papers, alongside a brief selection of ongoing research.</p>
+          <p>Journal and conference papers, alongside research and manuscripts in development.</p>
           <button type="button" class="pw-action" data-pw-open="science">Browse publications <span aria-hidden="true">↗</span></button>
         </article>
         <article class="pw-card pw-card-writing">
@@ -877,7 +879,7 @@ function renderExperience(i) {
             <span class="pw-color-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </div>
           <h3>Data-Driven Writing</h3>
-          <p>Published articles on social issues, public policy, and regional development.</p>
+          <p>Published articles and current writing projects examining public issues through data and text.</p>
           <button type="button" class="pw-action" data-pw-open="articles">Browse articles <span aria-hidden="true">↗</span></button>
         </article>
       </div>
@@ -889,8 +891,16 @@ function renderExperience(i) {
           </div>
           <button type="button" class="pw-close" data-pw-close aria-label="Close scientific publications">×</button>
         </div>
-        <div class="pw-science-caption">A concise look at current research. Published papers are linked in Education.</div>
         <div class="pw-science-body" id="pwScienceBody"></div>
+      </dialog>
+      <dialog id="pwPublishedResearchDialog" class="pw-dialog pw-published-research-dialog" aria-label="Published research">
+        <div class="pw-dialog-heading">
+          <div class="pw-dialog-title"><div class="pw-dialog-icon" aria-hidden="true">${icon('book')}</div>
+            <div><h3>Published Research</h3><p>Journal papers and conference proceedings from Master's and Bachelor's studies.</p></div>
+          </div>
+          <button type="button" class="pw-close" data-pw-close aria-label="Close published research">×</button>
+        </div>
+        <div class="pw-published-research-content" id="pwPublishedResearchContent"></div>
       </dialog>
       <dialog id="pwArticleDialog" class="pw-dialog" aria-label="Browse published articles">
         <div class="pw-dialog-heading">
@@ -938,24 +948,38 @@ function renderCertificates() {
   }
   function renderContact() {
     const p=data.profile;
-    return `<section class="slide contact-slide" id="contact"><div class="contact-grid"><div class="contact-left"><div class="section-label">08 / KEEP IN TOUCH</div><h2>Let's talk<br><em>data.</em></h2><p>Thanks for exploring my work. I'm always glad to connect over research, data analysis, and ideas worth investigating.</p><div class="contact-orbit" aria-hidden="true"><span></span><span></span><span></span></div></div><div class="contact-panel"><div class="contact-panel-top"><span>CONNECT WITH ME</span><span>↗</span></div>${contactRow('LinkedIn',p.name,p.linkedin)}${p.email?contactRow('Email',p.email,`mailto:${p.email}`):''}${p.github?contactRow('GitHub','Research code',p.github):''}${p.tableau?contactRow('Tableau','Tableau Public',p.tableau):''}
-${p.cv?link(p.cv,'Download CV','contact-cta'):''}
-
-<button
-  type="button"
-  class="contact-pdf-button"
-  onclick="window.print()"
->
-  ↓ Save as PDF
-</button>
-
-<div class="contact-sig">
-${esc(p.name)}</div></div></div></section>`;
+    const announceIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5V7.5c0-.6.4-1 1-1h1.2l7.2-2.7c.7-.3 1.6.2 1.6 1v13.4c0 .8-.8 1.3-1.6 1L6.2 16.5H5c-.6 0-1-.4-1-1v-4Z"/><path d="M15 8.5c1.6.4 3 1.7 3 3.5s-1.4 3.1-3 3.5"/><path d="M6.5 16.5 8 20h2"/></svg>`;
+    return `<section class="slide contact-slide" id="contact">
+      <div class="contact-graph-paper" aria-hidden="true"></div>
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-label">08 / KEEP IN TOUCH</div>
+          <h2>Let's talk<br><em>data.</em></h2>
+          <p class="contact-intro">Thanks for exploring my work. I'm always glad to connect over research, data analysis, and ideas worth investigating.</p>
+          <div class="contact-research">
+            <div class="contact-research-head"><span class="contact-announcement-icon">${announceIcon}</span><h3>OPEN TO RESEARCH COLLABORATION</h3></div>
+            <p>I'm open to collaborating on research projects I'm currently developing. If any of the studies featured in <a href="#publications" class="contact-research-link" data-open-research aria-label="Open Research in Progress in Scientific Publications">Research in Progress<span aria-hidden="true"> ↗</span></a> aligns with your interests or expertise, feel free to reach out via <strong>email</strong> or <strong>LinkedIn</strong> to explore potential collaboration.</p>
+          </div>
+          <div class="contact-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="contact-panel"><div class="contact-panel-top"><span>CONNECT WITH ME</span><span>↗</span></div>
+          ${contactRow('LinkedIn',p.name,p.linkedin)}
+          ${p.email?contactRow('Email',p.email,`mailto:${p.email}`):''}
+          ${p.github?contactRow('GitHub','Research code',p.github):''}
+          ${p.googleScholar?contactRow('Google Scholar','Research publications',p.googleScholar):''}
+          ${p.instagram?contactRow('Instagram','@uniquedsyrre',p.instagram):''}
+          ${p.tableau?contactRow('Tableau','Tableau Public',p.tableau):''}
+          ${p.cv?link(p.cv,'Download CV','contact-cta'):''}
+          <button type="button" class="contact-pdf-button" onclick="window.print()">↓ Save as PDF</button>
+          <div class="contact-sig">${esc(p.name)}</div>
+        </div>
+      </div>
+    </section>`;
   }
   const renderers = { cover:renderCover, about:renderAbout, education:renderEducation, experience:renderExperience, focus:renderFocus, project:renderProject, lab:renderLab, publications:renderPublications, certifications:renderCertificates, contact:renderContact };
   $('slides').innerHTML = pages.map(p=>renderers[p.type](p.item)).join('');
   $('nav').innerHTML = pages.map((p,i)=>`<button type="button" class="nav-button" data-index="${i}" aria-controls="${p.id}" aria-current="false">${esc(p.label)}</button>`).join('');
-  
+
 
 // ============================================
 // EDUCATION — PUBLICATIONS & DOCUMENTATION
@@ -1058,7 +1082,7 @@ function initTeaching() {
 
   function restart() {
     clearInterval(timer);
-  
+
 if (
   playing &&
   photos.length > 1 &&
@@ -1196,29 +1220,280 @@ initTeaching();
     if (!section) return;
     const scientific = $('pwScienceDialog');
     const articleDialog = $('pwArticleDialog');
+    const publishedResearchDialog = $('pwPublishedResearchDialog');
     const papers = data.scientificWorks || {};
     const articles = data.articles || [];
+
+    const writing = data.currentWriting || [];
+    // Icons used only for Current Writing.
+    function writingTopicIcon(topic) {
+      if (topic === "climate") {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 3C9 7 6 9.8 6 13.2A6 6 0 0 0 18 13.2C18 9.8 15 7 12 3Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9.8 13.5c.4 1.4 1.5 2.3 3 2.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        `;
+      }
+
+      if (topic === "protest") {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 14V7.5c0-.6.4-1 1-1h1.2l7.2-2.7c.7-.3 1.6.2 1.6 1v13.4c0 .8-.8 1.3-1.6 1L6.2 16.5H5c-.6 0-1-.4-1-1V14Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M15 8.5c1.6.4 3 1.7 3 3.5s-1.4 3.1-3 3.5"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M6.5 16.5 8 20h2"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect
+            x="5" y="4" width="14" height="16" rx="2"
+            stroke="currentColor"
+            stroke-width="1.8"
+          />
+          <path
+            d="M8 8h8M8 12h8M8 16h5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      `;
+    }
+    // Two categories inside the existing writing popup.
+    const writingTabs = document.createElement('div');
+    writingTabs.className = 'pw-tabbar';
+    writingTabs.setAttribute('role', 'tablist');
+    writingTabs.setAttribute('aria-label', 'Writing categories');
+
+    writingTabs.innerHTML = `
+      <button type="button" class="pw-tab"
+        role="tab"
+        data-pw-writing-tab="published"
+        aria-selected="false">
+        Published Articles
+      </button>
+      <button type="button" class="pw-tab"
+        role="tab"
+        data-pw-writing-tab="current"
+        aria-selected="true">
+        Current Writing
+      </button>
+    `;
+
+    articleDialog.querySelector('.pw-dialog-heading')
+      .insertAdjacentElement('afterend', writingTabs);
+
+    articleDialog.querySelector('.pw-dialog-title h3')
+      .textContent = 'Data-Driven Writing';
+
+    articleDialog.querySelector('.pw-dialog-title p')
+      .textContent = 'Published articles and current writing projects.';
+
+    const currentArea = document.createElement('div');
+    currentArea.id = 'pwCurrentArea';
+    currentArea.className = 'pw-preview-area pw-current-area';
+    currentArea.hidden = true;
+
+    $('pwPreviewArea')
+      .insertAdjacentElement('afterend', currentArea);
+
+    let currentWritingIndex = 0;
     let currentArticle = 0;
 
     const safePublishedUrl = value =>
       typeof value === 'string' && /^https:\/\/[^\s]+$/i.test(value);
 
+    function researchVisualMarkup(paper) {
+      const key = String(
+        paper.visual || paper.cardTitle || paper.portfolioTitle || paper.title || paper.short || ''
+      ).toLowerCase();
+
+      let type = key;
+      if (!['topic-network','energy-series','workforce-evidence','multiview-clusters','timor-timeline'].includes(type)) {
+        if (/east timor|timor referendum|referendum|timor timur/.test(key)) type = 'timor-timeline';
+        else if (/appliance|energy estimat/.test(key)) type = 'energy-series';
+        else if (/workforce|skills development/.test(key)) type = 'workforce-evidence';
+        else if (/multi.view|clustering|food security/.test(key)) type = 'multiview-clusters';
+        else if (/trafficking|topic model/.test(key)) type = 'topic-network';
+      }
+
+      const library = {
+      'topic-network': `<div aria-label="Conceptual research illustration" class="research-visual research-visual-1"><div class="research-visual-label">TEXT → THEMES</div><svg aria-label="Illustrative network connecting news texts to thematic clusters" role="img" viewbox="0 0 330 90"><defs><lineargradient id="netGradient" x1="0" x2="1"><stop stop-color="#8c8dff"></stop><stop offset="1" stop-color="#45cbb9"></stop></lineargradient></defs><g fill="none" opacity=".64" stroke="#93addd" stroke-width="1.2"><path d="M34 46 82 25 118 47 158 18 199 37 247 20 293 42"></path><path d="M34 46 72 71 118 47 175 72 199 37 253 66 293 42"></path><path d="M82 25 175 72M158 18 253 66M118 47 199 37" stroke-dasharray="3 4"></path></g><g fill="#fff" stroke-width="2.1"><circle cx="34" cy="46" r="9" stroke="#7d87fb"></circle><circle cx="82" cy="25" r="7" stroke="#8c94fd"></circle><circle cx="72" cy="71" r="6" stroke="#91a8f7"></circle><circle cx="118" cy="47" fill="#e6eaff" r="12" stroke="#687cf2"></circle><circle cx="158" cy="18" r="6" stroke="#48bddc"></circle><circle cx="175" cy="72" r="8" stroke="#7ac5ed"></circle><circle cx="199" cy="37" fill="#e4fbf5" r="11" stroke="#33bfae"></circle><circle cx="247" cy="20" r="7" stroke="#35b5c3"></circle><circle cx="253" cy="66" r="7" stroke="#50c9ac"></circle><circle cx="293" cy="42" r="9" stroke="#26b79c"></circle></g><g fill="#fff" opacity=".85"><circle cx="118" cy="47" r="3.5"></circle><circle cx="199" cy="37" r="3"></circle></g></svg></div>`,
+      'energy-series': `<div aria-label="Conceptual research illustration" class="research-visual research-visual-2"><div class="research-visual-label">PREDICTION · STABILITY</div><svg aria-label="Illustrative energy prediction time series and stability ranges" role="img" viewbox="0 0 330 90"><defs><lineargradient id="energyFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#5bbfff" stop-opacity=".28"></stop><stop offset="1" stop-color="#5bbfff" stop-opacity="0"></stop></lineargradient></defs><g opacity=".58" stroke="#a8cce6" stroke-width=".8"><path d="M8 20H316M8 45H316M8 70H316" stroke-dasharray="3 6"></path></g><path d="M8 64 30 56 50 64 71 30 92 39 115 16 137 34 158 22 180 47 205 29 224 44 246 23 267 38 290 19 318 32V83H8Z" fill="url(#energyFill)"></path><path d="M8 64 30 56 50 64 71 30 92 39 115 16 137 34 158 22 180 47 205 29 224 44 246 23 267 38 290 19 318 32" fill="none" stroke="#388bc9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path><path d="M8 67 30 60 50 60 71 38 92 34 115 23 137 31 158 30 180 40 205 38 224 41 246 29 267 32 290 29 318 28" fill="none" stroke="#30bfa8" stroke-dasharray="4 5" stroke-linecap="round" stroke-width="2"></path><g fill="#fff" stroke="#379cdd" stroke-width="2"><circle cx="71" cy="30" r="4"></circle><circle cx="180" cy="47" r="4"></circle><circle cx="290" cy="19" r="4"></circle></g></svg></div>`,
+      'workforce-evidence': `<div aria-label="Conceptual research illustration" class="research-visual research-visual-3"><div class="research-visual-label">EVIDENCE · SYNTHESIS</div><svg aria-label="Illustrative research evidence matrix and synthesis chart" role="img" viewbox="0 0 330 90"><g fill="none" stroke="#84b7cb" stroke-width="1"><rect fill="#ffffff77" height="63" rx="10" width="146" x="17" y="14"></rect><path d="M53 14V77M89 14V77M125 14V77M17 35H163M17 56H163" opacity=".55"></path></g><g fill="#45c3cc" opacity=".8"><rect height="9" rx="4" width="24" x="22" y="20"></rect><rect height="9" rx="4" width="24" x="58" y="40"></rect><rect height="9" rx="4" width="24" x="94" y="61"></rect><rect height="9" rx="4" width="24" x="130" y="20"></rect></g><g fill="#84aef0" opacity=".7"><rect height="9" rx="4" width="24" x="94" y="20"></rect><rect height="9" rx="4" width="24" x="22" y="61"></rect><rect height="9" rx="4" width="24" x="130" y="40"></rect></g><path d="M181 66H316" stroke="#9cbfd4" stroke-width="1.2"></path><g fill="#8ccaf3"><rect height="25" rx="5" width="18" x="194" y="41"></rect><rect height="39" rx="5" width="18" x="224" y="27"></rect></g><g fill="#45c6b6"><rect height="47" rx="5" width="18" x="254" y="19"></rect><rect height="31" rx="5" width="18" x="284" y="35"></rect></g><path d="M203 31 233 20 263 12 293 27" fill="none" stroke="#517fb9" stroke-dasharray="3 5" stroke-linecap="round" stroke-width="2"></path></svg></div>`,
+      'multiview-clusters': `<div aria-label="Conceptual research illustration" class="research-visual research-visual-4"><div class="research-visual-label">MULTI-VIEW · CLUSTERS</div><svg aria-label="Illustrative overlapping clustering perspectives" role="img" viewbox="0 0 330 90"><g fill="none" stroke-width="1.8"><ellipse cx="107" cy="43" fill="#75caff12" rx="82" ry="32" stroke="#54b8d7" transform="rotate(-12 107 43)"></ellipse><ellipse cx="212" cy="44" fill="#61ddbd10" rx="83" ry="32" stroke="#43c4a8" transform="rotate(14 212 44)"></ellipse></g><g opacity=".9"><g fill="#438fdb"><circle cx="51" cy="34" r="5"></circle><circle cx="69" cy="57" r="4"></circle><circle cx="88" cy="37" r="5"></circle><circle cx="103" cy="56" r="3"></circle><circle cx="116" cy="24" r="4"></circle></g><g fill="#47bea9"><circle cx="207" cy="28" r="5"></circle><circle cx="225" cy="54" r="4"></circle><circle cx="247" cy="31" r="5"></circle><circle cx="266" cy="55" r="4"></circle><circle cx="282" cy="36" r="5"></circle></g><g fill="#888cf5"><circle cx="147" cy="35" r="4"></circle><circle cx="162" cy="59" r="5"></circle><circle cx="178" cy="39" r="4"></circle></g></g><path d="M138 13 154 29M196 69l11 10" stroke="#7e9ec2" stroke-dasharray="3 4" stroke-width="1.4"></path><g fill="none" opacity=".5" stroke="#8ba4c8" stroke-width="1"><path d="M51 34 88 37 103 56 147 35 178 39 207 28 247 31"></path><path d="M69 57 116 24 162 59 225 54 266 55"></path></g></svg></div>`,
+      'timor-timeline': `<div aria-label="Conceptual research illustration" class="research-visual research-visual-5"><div class="research-visual-label">LITERATURE · 2000–2026</div><svg aria-label="Illustrative publication timeline connecting the 1999 referendum to subsequent scholarly literature" role="img" viewbox="0 0 330 90"><path d="M25 53H306" stroke="#9fbfd6" stroke-linecap="round" stroke-width="2.2"></path><path d="M25 53H306" stroke="#37b8ad" stroke-dasharray="3 8" stroke-linecap="round" stroke-width="2.2"></path><circle cx="35" cy="53" fill="#f1f5ff" r="8" stroke="#7c86ff" stroke-width="2.7"></circle><circle cx="112" cy="53" fill="#fff" r="5" stroke="#679de0" stroke-width="2"></circle><circle cx="177" cy="53" fill="#fff" r="5" stroke="#67bfe0" stroke-width="2"></circle><circle cx="238" cy="53" fill="#fff" r="5" stroke="#48b9b1" stroke-width="2"></circle><circle cx="299" cy="53" fill="#e2fff5" r="8" stroke="#24b797" stroke-width="2.7"></circle><g fill="none" stroke="#5a9dc5" stroke-width="1.5"><rect height="23" rx="3" width="19" x="86" y="20"></rect><path d="M91 27h9M91 33h7"></path><rect height="23" rx="3" width="19" x="166" y="12"></rect><path d="M171 19h9M171 25h7"></path><rect height="23" rx="3" width="19" x="245" y="18"></rect><path d="M250 25h9M250 31h7"></path></g><text fill="#6677ba" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="35" y="79">1999</text><text fill="#299a93" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="299" y="79">2026</text></svg></div>`
+      };
+
+      return library[type] || `
+        <div class="research-visual pw-research-visual">
+          <div class="research-visual-label">RESEARCH OVERVIEW</div>
+          <svg viewBox="0 0 330 90" role="img" aria-label="Illustrative research overview">
+            <path d="M20 65H310M36 52 94 28 152 47 205 21 266 42 307 24" fill="none" stroke="#70b8dc" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#38bfa9" stroke-width="2">
+              <circle cx="36" cy="52" r="6"/><circle cx="94" cy="28" r="6"/><circle cx="152" cy="47" r="6"/><circle cx="205" cy="21" r="6"/><circle cx="266" cy="42" r="6"/><circle cx="307" cy="24" r="6"/>
+            </g>
+          </svg>
+        </div>`;
+    }
+
+    function researchType(paper) {
+      const name = String(paper.visual || paper.cardTitle || paper.portfolioTitle || paper.title || paper.short || '').toLowerCase();
+      if (/timor-timeline|east timor|timor referendum|referendum|timor timur/.test(name)) return 'timor-timeline';
+      if (/energy-series|appliance|energy estimat/.test(name)) return 'energy-series';
+      if (/workforce-evidence|workforce|skills development/.test(name)) return 'workforce-evidence';
+      if (/multiview-clusters|multi.view|clustering|food security/.test(name)) return 'multiview-clusters';
+      if (/topic-network|trafficking|topic model/.test(name)) return 'topic-network';
+      return 'other';
+    }
+
     function drawScience() {
       const target = $('pwScienceBody');
-      const items = [...(papers.review || []), ...(papers.progress || [])];
-      target.innerHTML = `<div class="pw-research-summary">
-        <div class="pw-research-intro"><div class="pw-side-eyebrow">SELECTED RESEARCH</div>
-          <p>Short summaries of current manuscripts and research ideas. Full titles and publication records appear when work is published.</p></div>
-        <div class="pw-research-cards">
-          ${items.map((paper, i) => `<article class="pw-research-card">
-            <div class="pw-research-card-top"><span>0${i + 1} / RESEARCH</span><span>${esc(paper.stageLabel || 'Research development')}</span></div>
-            <h4>${esc(paper.portfolioTitle || paper.short)}</h4>
-            <p>${esc(paper.portfolioSummary || paper.description)}</p>
-            ${paper.venue && i === 0 ? `<small>${esc(paper.venue)}</small>` : ''}
-          </article>`).join('')}
+      if (!target) return;
+
+      const items = [
+        ...(papers.review || []),
+        ...(papers.progress || [])
+      ];
+
+      const accentByType = {
+        'topic-network': '#7c86ff',
+        'energy-series': '#62c5ff',
+        'workforce-evidence': '#34a7b7',
+        'multiview-clusters': '#30b892',
+        'timor-timeline': '#87b0e8',
+        other: '#62c5ff'
+      };
+
+      const knownCopy = {
+        'topic-network': {
+          title: 'Topic modeling of human trafficking news in NTT',
+          description: 'Comparing topic-modeling approaches for geographic and socioeconomic analysis of human trafficking news.',
+          status: 'Submitted · Parameter',
+          foot: 'Parameter: Jurnal Matematika, Statistika dan Terapannya'
+        },
+        'energy-series': {
+          title: 'Stability-driven appliance energy estimation',
+          description: 'Evaluating predictive accuracy, resampling stability, and model consistency in machine learning.',
+          status: 'Research & Manuscript Development',
+          foot: 'Applied machine learning · Energy estimation'
+        },
+        'workforce-evidence': {
+          title: 'Workforce skills: A review of statistical evidence',
+          description: 'Reviewing methods and findings across 118 studies on workforce skills development.',
+          status: 'Manuscript Revision',
+          foot: 'Systematic literature review · 118 studies'
+        },
+        'multiview-clusters': {
+          title: 'Stability in multi-view clustering for food security',
+          description: 'Studying clustering quality and resampling stability in food-security applications.',
+          status: 'Research & Manuscript Development',
+          foot: 'Monte Carlo simulations · Food security'
+        },
+        'timor-timeline': {
+          title: 'Research on the 1999 East Timor referendum',
+          description: 'A structured review of 47 Scopus documents examining scholarly themes and the consequences of the 1999 referendum.',
+          status: 'Research Development',
+          foot: 'Bibliometric & thematic review · 2000–2026'
+        }
+      };
+
+      const cards = items.map((paper) => {
+        const type = researchType(paper);
+        const known = knownCopy[type] || {};
+        const title = paper.cardTitle || paper.portfolioTitle || known.title || paper.short || paper.title || 'Research project';
+        const description = paper.cardDescription || paper.portfolioSummary || known.description || paper.description || '';
+        const status = paper.cardStatus || paper.stageLabel || known.status || 'Research Development';
+        const footnote = paper.footnote || known.foot || paper.venue || '';
+        const accent = /^#[0-9a-fA-F]{6}$/.test(paper.accent || '')
+          ? paper.accent : accentByType[type];
+
+        return `
+          <article class="pw-research-card pw-research-card-illustrated" style="--pw-research-accent:${accent}">
+            <div class="pw-research-meta">
+              <span class="pw-research-status">${esc(status)}</span>
+            </div>
+            <h4>${esc(title)}</h4>
+            <p>${esc(description)}</p>
+            ${researchVisualMarkup(paper)}
+            ${footnote ? `<div class="pw-research-foot">${esc(footnote)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+
+      target.innerHTML = `
+        <div class="pw-research-summary">
+          <section class="pw-research-published-first" aria-label="Published research">
+            <span class="pw-research-published-label">PUBLISHED RESEARCH</span>
+            <button type="button" class="pw-research-published-button" data-pw-education>
+              <span class="pw-research-published-icon" aria-hidden="true">${icon('book')}</span>
+              <span class="pw-research-published-copy">
+                See published research
+                <small>Master's &amp; Bachelor's Studies</small>
+              </span>
+              <span class="pw-research-published-arrow" aria-hidden="true">↗</span>
+            </button>
+          </section>
+          <section class="pw-research-intro" aria-label="Research in progress">
+            <div class="pw-research-intro-title">RESEARCH IN PROGRESS</div>
+            <p>Research and manuscripts at different stages of development.</p>
+          </section>
+          <div class="pw-research-cards">
+            ${cards || '<p class="pw-empty">Research projects will be added here.</p>'}
+          </div>
         </div>
-        <button class="pw-education-link pw-research-education" type="button" data-pw-education>See published papers in Education ↗</button>
-      </div>`;
+      `;
+    }
+
+    function drawPublishedResearch() {
+      const target = $('pwPublishedResearchContent');
+      if (!target) return;
+      const all = data.publications || [];
+      const groups = [
+        {key:'master', label:"Publications during Master's Studies", dates:'2024–2026 · IPB University'},
+        {key:'bachelor', label:"Publications during Bachelor's Studies", dates:'2018–2022 · Universitas Pattimura'}
+      ];
+      target.innerHTML = groups.map(group => {
+        const items = all.filter(p => p.study === group.key);
+        return `<section class="pw-published-group">
+          <div class="pw-published-group-head"><h4>${esc(group.label)}</h4><p>${esc(group.dates)}</p></div>
+          <div class="pw-published-group-items">${items.map(p => `
+            <a class="pw-published-entry" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">
+              <span class="pw-published-entry-copy"><small>${esc(p.source)}</small><strong>${esc(p.title)}</strong></span>
+              <span class="pw-published-external" aria-hidden="true">↗</span>
+            </a>`).join('')}</div>
+        </section>`;
+      }).join('');
     }
 
     function drawArticleList() {
@@ -1262,13 +1537,231 @@ initTeaching();
 }
       $('pwPreviewArea').scrollTop = 0;
     }
+
+
+function showCurrentWriting(index) {
+
+  // Display an empty state if no manuscripts are listed.
+  if (!writing.length) {
+    $('pwArticleOptions').innerHTML = '';
+    currentArea.innerHTML =
+      '<p class="pw-empty">No current writing projects listed.</p>';
+    return;
+  }
+
+  currentWritingIndex = Math.max(
+    0,
+    Math.min(Number(index) || 0, writing.length - 1)
+  );
+
+  // LEFT PANEL: selectable writing projects.
+  $('pwArticleOptions').innerHTML = writing.map((w, i) => {
+
+    const topic =
+      w.topic === 'climate' || w.topic === 'protest'
+        ? w.topic
+        : 'default';
+
+    return `
+      <button
+        type="button"
+        class="pw-writing-option ${i === currentWritingIndex ? 'is-active' : ''}"
+        data-pw-current="${i}"
+        aria-selected="${i === currentWritingIndex}"
+      >
+
+        <div class="pw-writing-option-top">
+
+          <span class="pw-writing-topic-icon is-${topic}">
+            ${writingTopicIcon(topic)}
+          </span>
+
+          <span class="pw-writing-type">
+            ${esc(w.type || 'WRITING PROJECT')}
+          </span>
+
+        </div>
+
+        <strong class="pw-writing-option-title">
+          ${esc(w.short || w.title)}
+        </strong>
+
+        <div class="pw-writing-option-stage">
+          <span class="pw-writing-stage-dot"></span>
+          <span>${esc(w.stage || 'Submitted manuscript')}</span>
+        </div>
+
+      </button>
+    `;
+
+  }).join('');
+
+
+  // RIGHT PANEL: details of the selected manuscript.
+  const w = writing[currentWritingIndex];
+
+  const topic =
+    w.topic === 'climate' || w.topic === 'protest'
+      ? w.topic
+      : 'default';
+
+  // Supports both the previous and updated data.js structure.
+  const description = w.summary || w.description || '';
+
+  const chips =
+    Array.isArray(w.chips) && w.chips.length
+      ? w.chips
+      : (w.method ? w.method.split(' · ') : []);
+
+  const note =
+    w.note ||
+    'Not publicly available yet. A reading link will be added after publication.';
+
+
+  currentArea.innerHTML = `
+
+    <article class="pw-writing-sheet topic-${topic}">
+
+      <div class="pw-writing-sheet-accent"></div>
+
+      <div class="pw-writing-sheet-head">
+
+        <div class="pw-writing-sheet-kicker-wrap">
+
+          <span class="pw-writing-sheet-icon is-${topic}">
+            ${writingTopicIcon(topic)}
+          </span>
+
+          <span class="pw-writing-sheet-kicker">
+            DATA-DRIVEN WRITING · MANUSCRIPT
+          </span>
+
+        </div>
+
+        <div class="pw-writing-sheet-mark is-${topic}" aria-hidden="true">
+          ${writingTopicIcon(topic)}
+        </div>
+
+      </div>
+
+
+      <h4 class="pw-writing-sheet-title">
+        ${esc(w.title)}
+      </h4>
+
+
+      <p class="pw-writing-sheet-summary">
+        ${esc(description)}
+      </p>
+
+
+      <div class="pw-writing-chip-row">
+
+        ${chips.map(chip => `
+          <span class="pw-writing-chip">
+            ${esc(chip)}
+          </span>
+        `).join('')}
+
+      </div>
+
+
+      <div class="pw-writing-divider"></div>
+
+
+      <div class="pw-writing-stage-block">
+
+        <div class="pw-writing-stage-label">
+
+          <span class="pw-writing-stage-icon">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 aria-hidden="true">
+
+              <circle cx="12" cy="12" r="8"
+                stroke="currentColor"
+                stroke-width="1.8"/>
+
+              <path d="M12 8v4l2.5 1.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            </svg>
+
+          </span>
+
+          <span>CURRENT STAGE</span>
+
+        </div>
+
+        <p class="pw-writing-stage-text">
+          ${esc(w.stage)}
+        </p>
+
+      </div>
+
+
+      <div class="pw-writing-note">
+        ${esc(note)}
+      </div>
+
+    </article>
+
+  `;
+
+  currentArea.scrollTop = 0;
+}
+
+    function setWritingTab(tab) {
+      const isCurrent = tab === 'current';
+
+      $('pwPreviewArea').hidden = isCurrent;
+      currentArea.hidden = !isCurrent;
+
+      writingTabs.querySelectorAll('[data-pw-writing-tab]')
+        .forEach(btn => {
+          const chosen = btn.dataset.pwWritingTab === tab;
+          btn.setAttribute('aria-selected', String(chosen));
+          btn.tabIndex = chosen ? 0 : -1;
+        });
+
+      const label = articleDialog.querySelector(
+        '.pw-article-list .pw-side-eyebrow'
+      );
+
+      const hint = articleDialog.querySelector(
+        '.pw-article-list .pw-side-note'
+      );
+
+      if (label) {
+        label.textContent = isCurrent
+          ? 'CURRENT WRITING'
+          : 'PUBLISHED ARTICLES · FLORESA & BENUA';
+      }
+
+      if (hint) {
+        hint.textContent = isCurrent
+          ? 'Select a manuscript to view its focus and current stage.'
+          : 'Choose a title to update the article preview.';
+      }
+
+      if (isCurrent) {
+        showCurrentWriting(currentWritingIndex);
+      } else {
+        showArticle(currentArticle);
+      }
+    }
     section.addEventListener('click', event => {
       const open = event.target.closest('[data-pw-open]');
       if (open) {
         if (open.dataset.pwOpen === 'science') {
           drawScience(); scientific.showModal();
         } else {
-          currentArticle = 0; showArticle(0); articleDialog.showModal();
+          currentWritingIndex = 0;
+          setWritingTab('current');
+          articleDialog.showModal();
         }
         return;
       }
@@ -1278,24 +1771,44 @@ initTeaching();
         if (dialog?.open) dialog.close();
         return;
       }
+
+      const writingTab = event.target.closest(
+        '[data-pw-writing-tab]'
+      );
+
+      if (writingTab) {
+        setWritingTab(writingTab.dataset.pwWritingTab);
+        return;
+      }
+
+      const pending = event.target.closest(
+        '[data-pw-current]'
+      );
+
+      if (pending) {
+        showCurrentWriting(Number(pending.dataset.pwCurrent));
+        return;
+      }
       const a = event.target.closest('[data-pw-article]');
       if (a) {
         showArticle(Number(a.dataset.pwArticle));
         return;
       }
       if (event.target.closest('[data-pw-education]')) {
-        scientific.close();
-        goTo(2);
-        $('eduPubModal')?.showModal();
+        drawPublishedResearch();
+        if (scientific.open) scientific.close();
+        publishedResearchDialog.showModal();
       }
     });
-    for (const dialog of [scientific, articleDialog]) {
+    for (const dialog of [scientific, articleDialog, publishedResearchDialog]) {
       dialog.addEventListener('click', e => {
         if (e.target === dialog) dialog.close();
       });
     }
   }
   initPublications();
+
+
 
 
   let active = 0;
@@ -1321,6 +1834,16 @@ initTeaching();
     window.scrollTo({top:0,behavior:'instant'});
   }
   $('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b) goTo(Number(b.dataset.index));});
+  // Contact → the SAME Scientific Publications popup (no duplicated research dialog).
+  $('contact').addEventListener('click', event => {
+    const link = event.target.closest('[data-open-research]');
+    if (!link) return;
+    event.preventDefault();
+    const pubIndex=pages.findIndex(p=>p.id==='publications');
+    if (pubIndex < 0) return;
+    goTo(pubIndex);
+    $('publications').querySelector('[data-pw-open="science"]')?.click();
+  });
   $('homeButton').addEventListener('click',()=>goTo(0));
   $('prev').addEventListener('click',()=>goTo(active-1));
   $('next').addEventListener('click',()=>goTo(active+1));

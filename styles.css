@@ -2948,3 +2948,628 @@ body { background:linear-gradient(142deg,#e6f0ff 0%,#eef9ff 47%,#effff6 100%); }
 .pw-research-education{margin-top:18px;}
 @media(max-width:840px){.pw-research-cards{grid-template-columns:1fr;}.pw-research-card{min-height:unset;}.pw-research-intro{display:block;}.pw-research-intro p{margin-top:8px;}}
 @media(max-width:640px){.pw-research-summary{padding:17px;}.pw-science-caption{padding:11px 16px;}}
+
+/* =============================================================
+   APPROVED RESEARCH IN PROGRESS — LOCALIZED CSS ADD-ON
+   Add at the END of the existing styles.css, do not replace it.
+   Only #pwScienceDialog is affected.
+   ============================================================= */
+#pwScienceDialog {
+  background:
+    radial-gradient(ellipse at 95% 95%,rgba(112,255,201,.13),transparent 35%),
+    linear-gradient(145deg,#fff,#f4faff 62%,#f0fff8);
+}
+#pwScienceDialog .pw-science-body {
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  background:
+    radial-gradient(ellipse at 93% 97%,rgba(111,253,205,.14),transparent 40%),
+    radial-gradient(ellipse at 4% 82%,rgba(126,187,254,.11),transparent 42%),
+    linear-gradient(90deg,rgba(72,151,197,.043) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(rgba(72,151,197,.043) 1px,transparent 1px) 0 0/34px 34px,
+    linear-gradient(130deg,#fff,#f2faff 60%,#effff8);
+}
+#pwScienceDialog .pw-research-summary {
+  padding:20px 24px 25px;
+}
+#pwScienceDialog .pw-research-published-first {
+  margin:0 0 20px;
+  padding:0 0 18px;
+  border-bottom:1px solid #dcecf4;
+}
+#pwScienceDialog .pw-research-published-label {
+  display:block;
+  margin:0 0 10px;
+  color:#2b779d;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.45px;
+}
+#pwScienceDialog .pw-research-published-button {
+  width:max-content;
+  max-width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 15px;
+  border-radius:15px;
+  border:1px solid #a9d4e9;
+  color:#174f90;
+  background:linear-gradient(120deg,#e8f4ff,#f1faff 55%,#e4fff2);
+  box-shadow:inset 0 1px #fff,0 10px 22px #18558313;
+  font-size:15px;
+  font-weight:850;
+  text-align:left;
+  cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+#pwScienceDialog .pw-research-published-button:hover {
+  transform:translateY(-2px);
+  box-shadow:0 14px 25px #1855831f;
+}
+#pwScienceDialog .pw-research-published-icon {
+  flex:0 0 40px;
+  height:40px;
+  width:40px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(125deg,#d9eaff,#d2fff1);
+  color:#2760a5;
+}
+#pwScienceDialog .pw-research-published-icon svg {
+  height:23px;
+  width:23px;
+}
+#pwScienceDialog .pw-research-published-copy {display:block;}
+#pwScienceDialog .pw-research-published-copy small {
+  display:block;
+  margin-top:3px;
+  color:#6d8da4;
+  font-weight:550;
+  font-size:11px;
+}
+#pwScienceDialog .pw-research-published-arrow {
+  margin-left:8px;
+  font-size:18px;
+}
+#pwScienceDialog .pw-research-intro {
+  margin:0 0 16px;
+}
+#pwScienceDialog .pw-research-intro-title {
+  color:#205e9e;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:1.55px;
+}
+#pwScienceDialog .pw-research-intro p {
+  margin:7px 0 0;
+  color:#698ba3;
+  font-size:12.5px;
+  line-height:1.55;
+}
+#pwScienceDialog .pw-research-cards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  align-items:stretch;
+}
+#pwScienceDialog .pw-research-card-illustrated {
+  --pw-research-accent:#62c5ff;
+  position:relative;
+  z-index:0;
+  isolation:isolate;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  min-height:306px;
+  padding:18px 17px 16px;
+  overflow:hidden;
+  border:1px solid #cfe4ed;
+  border-top:3px solid var(--pw-research-accent);
+  border-radius:20px;
+  background:linear-gradient(145deg,#fff,#f7fbff 46%,#eef8ff 83%,#ecfff6);
+  box-shadow:0 13px 32px rgba(27,80,118,.105),inset 0 1px #fff;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#pwScienceDialog .pw-research-card-illustrated:nth-child(1) {background:linear-gradient(145deg,#fff,#f4f6ff 60%,#f0fbff);}
+#pwScienceDialog .pw-research-card-illustrated:nth-child(2) {background:linear-gradient(145deg,#fff,#f0f8ff 62%,#e8fff8);}
+#pwScienceDialog .pw-research-card-illustrated:nth-child(3) {background:linear-gradient(145deg,#fff,#f3fbff 55%,#eafff8);}
+#pwScienceDialog .pw-research-card-illustrated:nth-child(4) {background:linear-gradient(145deg,#fff,#f3fbff 42%,#edfff7);}
+#pwScienceDialog .pw-research-card-illustrated:nth-child(5) {background:linear-gradient(145deg,#fff,#f5f8ff 54%,#ecfff6);}
+#pwScienceDialog .pw-research-card-illustrated::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:-114px;
+  right:-87px;
+  width:238px;
+  height:190px;
+  border-radius:48%;
+  background:radial-gradient(ellipse,rgba(108,198,239,.16),transparent 73%);
+}
+#pwScienceDialog .pw-research-card-illustrated::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  top:-70px;
+  right:-34px;
+  width:162px;
+  height:148px;
+  transform:rotate(-20deg);
+  border:1px solid rgba(91,177,211,.17);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.45),rgba(95,202,232,.09));
+}
+#pwScienceDialog .pw-research-card-illustrated:hover {
+  transform:translateY(-3px);
+  box-shadow:0 21px 39px rgba(27,80,118,.16),inset 0 1px #fff;
+}
+#pwScienceDialog .pw-research-meta {
+  position:relative;
+  z-index:1;
+  min-height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+#pwScienceDialog .pw-research-status {
+  max-width:100%;
+  padding:6px 9px;
+  border:1px solid #d7e9ef;
+  border-radius:9px;
+  background:linear-gradient(105deg,rgba(226,242,255,.98),rgba(227,255,244,.95));
+  box-shadow:inset 0 1px white;
+  color:#376e88;
+  text-align:center;
+  font-size:9.5px;
+  font-weight:850;
+  line-height:1.35;
+}
+#pwScienceDialog .pw-research-card-illustrated h4 {
+  position:relative;
+  z-index:1;
+  min-height:44px;
+  margin:0;
+  color:#163e6d;
+  font:800 17px/1.28 var(--display, "DM Sans", sans-serif);
+  letter-spacing:-.48px;
+}
+#pwScienceDialog .pw-research-card-illustrated p {
+  position:relative;
+  z-index:1;
+  min-height:51px;
+  margin:0;
+  color:#637f99;
+  font-size:11.7px;
+  line-height:1.55;
+}
+#pwScienceDialog .research-visual {
+  position:relative;
+  flex:0 0 91px;
+  height:91px;
+  min-height:91px;
+  margin-top:auto;
+  padding:9px 10px 3px;
+  overflow:hidden;
+  border:1px solid rgba(178,215,231,.62);
+  border-radius:13px;
+  background:linear-gradient(120deg,rgba(231,242,255,.66),rgba(250,254,255,.85) 47%,rgba(227,255,244,.67));
+  box-shadow:inset 0 1px #fff,0 5px 12px rgba(51,122,163,.045);
+}
+#pwScienceDialog .research-visual::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  background:
+    linear-gradient(rgba(93,147,180,.045) 1px,transparent 1px) 0 0/15px 15px,
+    linear-gradient(90deg,rgba(93,147,180,.045) 1px,transparent 1px) 0 0/15px 15px;
+}
+#pwScienceDialog .research-visual-label {
+  position:relative;
+  z-index:1;
+  color:#5790ad;
+  font-size:8.4px;
+  font-weight:850;
+  letter-spacing:1.15px;
+}
+#pwScienceDialog .research-visual svg {
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  max-width:340px;
+  height:68px;
+  margin:-3px auto 0;
+}
+#pwScienceDialog .pw-research-foot {
+  margin-top:0;
+  padding:0;
+  color:#7897ae;
+  font-size:9.6px;
+  line-height:1.35;
+}
+#pwScienceDialog .pw-empty {grid-column:1/-1;}
+@media(max-width:1000px) {
+  #pwScienceDialog .pw-research-cards {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #pwScienceDialog .pw-research-card-illustrated {min-height:300px;}
+}
+@media(max-width:670px) {
+  #pwScienceDialog .pw-research-summary {padding:17px 15px 20px;}
+  #pwScienceDialog .pw-research-cards {grid-template-columns:1fr;}
+  #pwScienceDialog .pw-research-card-illustrated {min-height:0;}
+  #pwScienceDialog .pw-research-card-illustrated h4,
+  #pwScienceDialog .pw-research-card-illustrated p {min-height:0;}
+  #pwScienceDialog .pw-research-published-button {width:100%;font-size:13.5px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #pwScienceDialog .pw-research-card-illustrated,
+  #pwScienceDialog .pw-research-published-button {transition:none;}
+}
+
+
+/* =============================================================
+   USER APPROVED 22 NOV — PUBLICATIONS & WRITING HERO (NO LEFT CARD)
+   Scoped to #publications. The remaining seven pages are untouched.
+   ============================================================= */
+@media (min-width: 921px) {
+  #publications.pw-slide.is-active {
+    display:grid;
+    grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);
+    grid-template-rows:auto auto;
+    align-content:center;
+    align-items:start;
+    column-gap:clamp(23px,3.2vw,55px);
+    padding:50px 15px 76px;
+    position:relative;
+    isolation:isolate;
+    background:radial-gradient(ellipse at 20% 42%,rgba(110,213,254,.14),transparent 52%),
+               radial-gradient(ellipse at 83% 84%,rgba(100,245,191,.17),transparent 43%),
+               linear-gradient(115deg,rgba(255,255,255,.68),rgba(244,251,255,.5));
+  }
+  #publications.pw-slide::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:repeating-radial-gradient(ellipse at 64% -18%,transparent 0 32px,rgba(78,158,200,.085) 33px 34px,transparent 35px 59px);
+    mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.65),transparent 95%);
+  }
+  #publications .pw-hero-heading {grid-column:1;grid-row:1;align-self:end;margin-bottom:20px;}
+  #publications .pw-intro {grid-column:1;grid-row:2;align-self:start;max-width:440px;margin:0;padding:8px 14px 9px 19px;border-left:3px solid #65c7e6;background:linear-gradient(90deg,#def4ff80,transparent 80%);font-size:clamp(14px,1.25vw,18px);line-height:1.8;color:#517d98;}
+  #publications .pw-cards {grid-column:2;grid-row:1 / span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.7vw,21px);align-items:stretch;margin:0;transform:translateY(20px);}
+  #publications .pw-card {min-height:412px;padding:26px 23px 22px;border-radius:25px;box-shadow:inset 0 1px #fff,0 17px 39px #1b517923;}
+  #publications .pw-card h3 {font-size:clamp(20px,1.8vw,27px);margin:29px 0 13px;letter-spacing:-.05em;}
+  #publications .pw-card p {font-size:clamp(12px,.98vw,14px);line-height:1.72;}
+  #publications .pw-action {width:100%;justify-content:space-between;min-height:49px;padding:11px 15px;}
+}
+#publications .pw-hero-heading {background:transparent;border:0;border-radius:0;box-shadow:none;}
+#publications .pw-hero-title {
+  font:850 clamp(48px,5.4vw,83px)/1.055 var(--display, sans-serif);
+  color:#0d356a;letter-spacing:-.064em;margin:28px 0 0;
+  background:linear-gradient(140deg,#0b234e 0%,#0d4e85 72%,#2465a8);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 7px 15px #214e8e14);
+}
+#publications .pw-hero-second {display:block;color:#2760a5;background:linear-gradient(115deg,#174e9c 5%,#2c70b7 68%,#4ca0ce);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+#publications .pw-hero-dot {-webkit-text-fill-color:#34a7b7;color:#34a7b7;}
+#publications .pw-card {background-image:linear-gradient(138deg,#fff 5%,#f3f9ff 55%,#e2eeff);}
+#publications .pw-card-writing {background-image:linear-gradient(138deg,#fff 5%,#f4fcff 50%,#e6fff3);}
+#publications .pw-card:after {content:"";right:-32px;top:-48px;width:170px;height:151px;transform:rotate(-20deg);border:1px solid #a1d3ef6c;border-radius:27px;background:linear-gradient(140deg,#6dc5ef16,#76e7ed0e);}
+#publications .pw-card:before {height:4px;}
+#publications .pw-card-note {line-height:1.5;font-size:9.3px;text-align:right;}
+#publications .pw-card-icon {flex:0 0 53px;width:53px;height:53px;}
+#publications .pw-color-dots i {width:7px;height:7px;}
+@media(max-width:920px) {
+  #publications.pw-slide.is-active {display:flex;flex-direction:column;gap:11px;padding:20px 10px 34px;background:radial-gradient(ellipse at 16% 29%,#e1f5ff80,transparent 55%),radial-gradient(ellipse at 97% 90%,#e5fff280,transparent 60%);}
+  #publications .pw-hero-title {font-size:clamp(43px,7.5vw,66px);margin:10px 0 0;}
+  #publications .pw-intro {font-size:13.5px;line-height:1.7;border-left:2px solid #74cde2;padding-left:12px;margin:4px 0 18px;}
+  #publications .pw-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:15px;}
+  #publications .pw-card {min-height:290px;}
+}
+@media(max-width:560px){#publications .pw-cards{grid-template-columns:1fr;}#publications .pw-card{min-height:260px;}#publications .pw-hero-title{font-size:44px;}}
+
+/* CURRENT WRITING — preserve the approved compact, semantic SVG icons. */
+#pwArticleDialog .pw-article-list {width:auto;}
+#pwArticleDialog .pw-writing-option {
+  display:flex;flex-direction:column;gap:10px;width:100%;padding:14px 15px;
+  margin:0 0 13px;border:1px solid #d5e8f2;border-radius:17px;
+  background:linear-gradient(145deg,#fff,#f9fcff);box-shadow:inset 0 1px #fff,0 8px 17px #1a568416;
+  color:#1b4674;text-align:left;cursor:pointer;
+}
+#pwArticleDialog .pw-writing-option.is-active {
+  border-color:#80c3ff;border-left:4px solid #53bfff;padding-left:12px;
+  background:linear-gradient(135deg,#eaf5ff,#e6fff3);box-shadow:0 11px 23px #2f84b51b;
+}
+#pwArticleDialog .pw-writing-option-top {display:flex;gap:10px;align-items:center;}
+#pwArticleDialog .pw-writing-topic-icon, #pwArticleDialog .pw-writing-sheet-icon, #pwArticleDialog .pw-writing-sheet-mark, #pwArticleDialog .pw-writing-stage-icon {
+  display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;
+  color:#297bb2;background:linear-gradient(135deg,#dfedff,#d9fff1);
+}
+#pwArticleDialog .pw-writing-topic-icon.is-protest, #pwArticleDialog .pw-writing-sheet-icon.is-protest, #pwArticleDialog .pw-writing-sheet-mark.is-protest {background:linear-gradient(130deg,#e2e8ff,#edf1ff);color:#6677dc;}
+#pwArticleDialog .pw-writing-topic-icon svg, #pwArticleDialog .pw-writing-sheet-icon svg, #pwArticleDialog .pw-writing-sheet-mark svg, #pwArticleDialog .pw-writing-stage-icon svg {
+  display:block!important;width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;stroke:currentColor;
+}
+#pwArticleDialog .pw-writing-type {color:#5282b4;font-size:9px;letter-spacing:1px;font-weight:850;}
+#pwArticleDialog .pw-writing-option-title {display:block;color:#1e4776;font-size:13px;font-weight:850;line-height:1.5;}
+#pwArticleDialog .pw-writing-option-stage {display:flex;align-items:center;gap:9px;color:#7795aa;font-size:11px;line-height:1.4;}
+#pwArticleDialog .pw-writing-stage-dot {flex:none;width:7px;height:7px;border-radius:50%;background:#43b5eb;box-shadow:0 0 0 4px #dff3ff;}
+#pwArticleDialog .pw-current-area {display:block;min-width:0;}
+#pwArticleDialog .pw-current-area[hidden], #pwArticleDialog .pw-preview-area[hidden] {display:none!important;}
+#pwArticleDialog .pw-writing-sheet {
+  position:relative;display:flex;flex-direction:column;gap:0;min-height:100%;padding:28px 30px;
+  overflow:hidden;border:1px solid #d3e8f4;border-radius:21px;
+  background:linear-gradient(135deg,#fff,#f5faff 57%,#eafff5 100%);
+  box-shadow:inset 0 1px #fff,0 11px 30px #13508214;
+}
+#pwArticleDialog .pw-writing-sheet-accent {position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#2257a5,#758dff,#62c5ff,#75ffce);}
+#pwArticleDialog .pw-writing-sheet-head {display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#pwArticleDialog .pw-writing-sheet-kicker-wrap {display:flex;align-items:center;gap:12px;}
+#pwArticleDialog .pw-writing-sheet-icon {width:42px;height:42px;}
+#pwArticleDialog .pw-writing-sheet-mark {width:44px;height:44px;opacity:.95;}
+#pwArticleDialog .pw-writing-sheet-kicker {color:#3676af;font-size:10px;letter-spacing:1.5px;font-weight:850;}
+#pwArticleDialog .pw-writing-sheet-title {font:800 clamp(20px,2.15vw,29px)/1.28 var(--display, sans-serif);color:#1b4774;letter-spacing:-.04em;margin:20px 0 15px;}
+#pwArticleDialog .pw-writing-sheet-summary {color:#6386a2;font-size:14px;line-height:1.7;margin:0 0 16px;}
+#pwArticleDialog .pw-writing-chip-row {display:flex;flex-wrap:wrap;gap:8px;margin:3px 0 18px;}
+#pwArticleDialog .pw-writing-chip {border:1px solid #d1e8f1;background:linear-gradient(120deg,#ebf6ff,#e8fbf2);border-radius:11px;padding:7px 13px;color:#336fa7;font-weight:800;font-size:11px;}
+#pwArticleDialog .pw-writing-divider {height:1px;background:linear-gradient(90deg,#b0cfee,#c6eee0);margin:3px 0 18px;}
+#pwArticleDialog .pw-writing-stage-label {display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:1px;font-weight:850;color:#3265ad;}
+#pwArticleDialog .pw-writing-stage-icon {width:20px;height:20px;background:none;}
+#pwArticleDialog .pw-writing-stage-icon svg {width:17px!important;height:17px!important;}
+#pwArticleDialog .pw-writing-stage-text {color:#6787a7;margin:7px 0 18px;font-size:13px;}
+#pwArticleDialog .pw-writing-note {border-top:1px solid #dcecf3;padding-top:18px;color:#8da4b6;font-size:11px;line-height:1.6;margin-top:auto;}
+#pwArticleDialog .pw-article-option {min-width:0;}
+#pwArticleDialog .pw-article-option strong {font-size:13px;}
+@media(max-width:640px) {#pwArticleDialog .pw-writing-sheet {padding:19px 18px;}#pwArticleDialog .pw-writing-sheet-kicker{font-size:9px;}}
+
+/* Consolidated Published Research — 7 actual links, without touching Education modals. */
+#pwPublishedResearchDialog .pw-published-research-content {overflow:auto;padding:25px 28px;flex:1;min-height:0;background:linear-gradient(145deg,#fff,#f6fbff 65%,#f1fff8);}
+#pwPublishedResearchDialog .pw-published-group + .pw-published-group {padding-top:23px;margin-top:24px;border-top:1px solid #d4eaf2;}
+#pwPublishedResearchDialog .pw-published-group-head {margin-bottom:15px;}
+#pwPublishedResearchDialog .pw-published-group-head h4 {margin:0 0 4px;color:#214d77;font:800 19px/1.4 var(--display, sans-serif);}
+#pwPublishedResearchDialog .pw-published-group-head p {margin:0;color:#7996a8;font-size:12px;}
+#pwPublishedResearchDialog .pw-published-group-items {display:grid;gap:9px;}
+#pwPublishedResearchDialog .pw-published-entry {display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 16px;border-radius:13px;border:1px solid #d5e9f4;background:linear-gradient(125deg,#fff,#eff9ff);text-decoration:none;box-shadow:inset 0 1px white,0 5px 12px #1d5b8d0a;}
+#pwPublishedResearchDialog .pw-published-entry:hover {border-color:#81c2ea;box-shadow:0 9px 19px #1b5b8d15;}
+#pwPublishedResearchDialog .pw-published-entry-copy {display:grid;gap:6px;}
+#pwPublishedResearchDialog .pw-published-entry-copy small {font-size:10px;letter-spacing:1px;font-weight:850;color:#2990af;text-transform:uppercase;}
+#pwPublishedResearchDialog .pw-published-entry-copy strong {font-size:13px;line-height:1.45;color:#235071;}
+#pwPublishedResearchDialog .pw-published-external {font-size:18px;color:#2c8eb0;}
+@media(max-width:640px){#pwPublishedResearchDialog .pw-published-research-content{padding:17px 15px;}}
+
+/* Project Lab: fallback only; these rules apply to the existing semantic card markup. */
+#dashboard-lab .lab-projects {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;flex:1;min-height:0;}
+#dashboard-lab .lab-project-card {position:relative;display:flex;flex-direction:column;min-width:0;gap:0;min-height:325px;padding:25px 25px 21px;border:1px solid #d1e8ef;border-top:3px solid #7c86ff;border-radius:22px;background:linear-gradient(138deg,#fff,#f3f9ff 72%,#ecfff7);box-shadow:inset 0 1px #fff,0 13px 28px #1c648f12;}
+#dashboard-lab .lab-project-card:nth-child(2) {border-top-color:#34a7b7;background:linear-gradient(138deg,#fff,#f0faff 72%,#eafff9);}
+#dashboard-lab .lab-project-card:nth-child(3) {border-top-color:#30b892;background:linear-gradient(138deg,#fff,#f5faff 72%,#edfff6);}
+#dashboard-lab .lab-project-top {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;}
+#dashboard-lab .lab-project-type {font-size:10px;letter-spacing:1.1px;color:#327ab6;font-weight:850;}
+#dashboard-lab .lab-status {flex:none;font-size:10px;font-weight:800;letter-spacing:.4px;color:#326da6;padding:7px 11px;border:1px solid #cfe1f0;background:#eaf3ff;border-radius:30px;}
+#dashboard-lab .lab-project-glyph {width:61px;height:61px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(130deg,#dcecff,#dcfff0);color:#2e80b1;font-size:32px;font-weight:400;margin:18px 0 15px;}
+#dashboard-lab .lab-project-card h3 {font:800 clamp(18px,2vw,25px)/1.25 var(--display, sans-serif);letter-spacing:-.045em;color:#17416c;margin:0 0 13px;}
+#dashboard-lab .lab-project-card p {font-size:13px;line-height:1.7;color:#5d8297;margin:0 0 20px;}
+#dashboard-lab .lab-project-note {margin-top:auto;padding:14px;border-radius:13px;background:linear-gradient(115deg,#ecf5fc,#e9f8f3);color:#6e8ea6;font-size:11.5px;line-height:1.6;}
+@media(max-width:900px){#dashboard-lab .lab-projects{grid-template-columns:1fr;}#dashboard-lab .lab-project-card{min-height:260px;}}
+
+
+/* Maintain the approved two-line titles on the two glossy front cards. */
+@media(min-width:921px){#publications .pw-card h3{max-width:215px;}}
+
+/* ==============================================================
+   UNIQUE PORTFOLIO — CONTACT ONLY · 22 NOV 2026
+   Keeps all other sections, navigation, and print/PDF styles intact.
+   ============================================================== */
+#contact.contact-slide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 84% at 11% 49%, rgba(104,191,239,.102), transparent 78%),
+    radial-gradient(ellipse 58% 67% at 80% 100%, rgba(94,235,197,.105), transparent 74%),
+    linear-gradient(111deg, rgba(252,254,255,.50), rgba(246,252,255,.18) 62%, rgba(247,255,252,.30));
+}
+#contact.contact-slide::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  inset: -20% 43% -6% -29%;
+  background:
+    repeating-radial-gradient(ellipse at 85% 8%, transparent 0 32px, rgba(77,154,206,.077) 33px 34px, transparent 35px 59px),
+    radial-gradient(ellipse at 17% 82%, rgba(137,228,247,.13), transparent 73%);
+  -webkit-mask-image:radial-gradient(ellipse at 49% 51%, #000 19%, rgba(0,0,0,.75) 53%, transparent 88%);
+  mask-image:radial-gradient(ellipse at 49% 51%, #000 19%, rgba(0,0,0,.75) 53%, transparent 88%);
+}
+#contact.contact-slide::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  right:-7%; bottom:-24%;
+  width:44%; height:57%;
+  border-radius:45%;
+  background:repeating-radial-gradient(ellipse at 54% 85%, transparent 0 23px,rgba(40,156,174,.048) 24px 25px,transparent 26px 48px);
+  transform:rotate(-17deg);
+}
+#contact .contact-grid {
+  position:relative;
+  z-index:1;
+  grid-template-columns:minmax(0,1.08fr) minmax(350px,.92fr);
+  gap:clamp(28px,4vw,58px);
+  align-items:center;
+}
+#contact .contact-left {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-self:center;
+  min-height:0;
+  padding:21px 2px 22px 5px;
+}
+#contact .contact-left h2 {
+  margin:23px 0 15px;
+  font-size:clamp(65px,7.4vw,111px);
+}
+#contact .contact-left > p {
+  max-width:505px;
+  margin:0;
+  font-size:14px;
+  line-height:1.8;
+}
+#contact .contact-research {
+  position:relative;
+  max-width:535px;
+  margin:25px 0 0;
+  padding:15px 22px 16px 19px;
+  border-left:3px solid #50b8d4;
+  border-radius:0 15px 15px 0;
+  background:linear-gradient(95deg,rgba(221,243,255,.55),rgba(230,255,246,.22) 75%,transparent);
+}
+#contact .contact-research h3 {
+  font:800 10.5px/1.55 "Manrope","DM Sans",sans-serif;
+  letter-spacing:.145em;
+  color:#21669d;
+  margin:0 0 11px;
+}
+#contact .contact-research p {
+  margin:0;
+  max-width:500px;
+  font-size:12.75px;
+  line-height:1.72;
+  color:#577b92;
+  letter-spacing:.003em;
+}
+#contact .contact-research em {font-style:italic;color:#2469a0;font-weight:700;}
+#contact .contact-orbit {margin-top:21px;}
+/* Compact but breathable links: six channels + original print button now fit together. */
+#contact .contact-panel {
+  position:relative;
+  z-index:1;
+  min-height:0;
+  padding:25px 30px 25px;
+}
+#contact .contact-panel-top {margin-bottom:14px;}
+#contact .contact-row {padding:11px 0;}
+#contact .contact-symbol {padding:9px;flex:none;}
+#contact .contact-panel .contact-pdf-button {margin-top:16px;}
+#contact .contact-sig {padding-top:19px;}
+@media (min-width:761px) and (max-height:810px) {
+  #contact .contact-left h2 {font-size:clamp(62px,7.1vw,102px);margin:17px 0 11px;}
+  #contact .contact-research {margin-top:18px;padding-top:12px;padding-bottom:12px;}
+  #contact .contact-row {padding:9px 0;}
+  #contact .contact-panel {padding-top:21px;padding-bottom:21px;}
+  #contact .contact-sig {padding-top:14px;}
+}
+@media (max-width:760px) {
+  #contact.contact-slide {overflow:visible;}
+  #contact.contact-slide::before {inset:-4% 5% 42% -40%;opacity:.65;}
+  #contact.contact-slide::after {opacity:.5;}
+  #contact .contact-grid {grid-template-columns:1fr;gap:22px;}
+  #contact .contact-left {min-height:0;padding:12px 0 8px;align-self:stretch;}
+  #contact .contact-left h2 {font-size:clamp(58px,12vw,78px);margin:15px 0 14px;}
+  #contact .contact-left > p {font-size:13px;line-height:1.8;}
+  #contact .contact-research {margin-top:22px;padding:13px 12px 14px 16px;}
+  #contact .contact-research h3 {font-size:10px;}
+  #contact .contact-research p {font-size:12px;}
+  #contact .contact-orbit {display:none;}
+  #contact .contact-panel {min-height:0;padding:24px 22px;}
+  #contact .contact-panel-top {margin-bottom:13px;}
+  #contact .contact-row {padding:10px 0;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #contact.contact-slide {scroll-behavior:auto;}
+}
+
+
+/* FINAL QA — preserve approved Publications layout; protect 'Writing' descender. */
+#publications .pw-hero-title {line-height:1.14; padding-bottom:.10em; overflow:visible;}
+#publications .pw-hero-second {line-height:1.16; padding-bottom:.09em; overflow:visible;}
+
+/* CONTACT APPROVED — organic note v3, left-column refinements only.
+   Right Connect with Me markup/icons/order stay IDENTICAL to the accepted source. */
+#contact.contact-slide {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:
+    radial-gradient(ellipse 52% 71% at 13% 52%,rgba(101,196,242,.14) 0%,transparent 80%),
+    radial-gradient(ellipse 45% 64% at 74% 90%,rgba(100,239,192,.14) 0%,transparent 75%),
+    radial-gradient(ellipse 36% 41% at 75% 12%,rgba(125,157,252,.065) 0%,transparent 78%),
+    linear-gradient(111deg,#fdfeff,#fafdff 51%,#f5fff9);
+}
+#contact.contact-slide::before{
+  content:"";position:absolute;pointer-events:none;z-index:0;inset:-25% -14% -23% -18%;
+  background:repeating-radial-gradient(ellipse at 40% -5%,transparent 0 34px,rgba(64,147,198,.072) 35px 36px,transparent 37px 61px);
+  -webkit-mask-image:linear-gradient(105deg,rgba(0,0,0,.82),rgba(0,0,0,.46) 55%,transparent 98%);
+  mask-image:linear-gradient(105deg,rgba(0,0,0,.82),rgba(0,0,0,.46) 55%,transparent 98%);
+}
+#contact.contact-slide::after{content:"";position:absolute;pointer-events:none;z-index:0;right:-4%;bottom:-34%;width:65%;height:85%;border-radius:50%;transform:rotate(-13deg);background:repeating-radial-gradient(ellipse at 60% 80%,transparent 0 22px,rgba(47,165,178,.064) 23px 24px,transparent 25px 44px)}
+#contact .contact-graph-paper{position:absolute;z-index:0;pointer-events:none;right:0;top:9%;width:34%;height:80%;opacity:.48;background:linear-gradient(90deg,rgba(93,163,208,.1) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(rgba(93,163,208,.1) 1px,transparent 1px) 0 0/28px 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+#contact .contact-grid{position:relative;z-index:1;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(32px,4.5vw,70px);align-items:center;min-height:100%;}
+#contact .contact-left{display:flex;flex-direction:column;justify-content:center;align-self:center;min-height:0;max-width:580px;padding:18px 0 22px;}
+#contact .contact-left h2{
+  position:relative;line-height:1.10;letter-spacing:-.069em;max-width:100%;font-size:clamp(63px,6.6vw,98px);margin:24px 0 12px;padding-bottom:.07em;
+  background:linear-gradient(155deg,#061c44 8%,#103765 49%,#174877 76%,#092247 98%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(255,255,255,.65)) drop-shadow(0 9px 16px rgba(39,101,132,.11));
+}
+#contact .contact-left h2 em{
+  display:block;font-style:normal;
+  background:linear-gradient(139deg,#095a56 1%,#238e77 32%,#6fac56 67%,#a3cb5c 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1px rgba(255,255,255,.7)) drop-shadow(0 6px 13px rgba(31,149,110,.16));
+  padding-bottom:.06em;
+}
+#contact .contact-left > p.contact-intro{
+  position:relative;max-width:540px;margin:15px 0 0 -8px;padding:16px 26px 18px 21px;
+  border-radius:31px 55px 42px 24px / 24px 47px 30px 40px;
+  background:radial-gradient(ellipse 85% 93% at 57% 49%,rgba(222,251,238,.34),rgba(238,251,249,.15) 63%,transparent 100%);
+  color:#567e94;line-height:1.8;font-weight:500;font-size:clamp(13.5px,1.1vw,15px);box-shadow:none;border:0;
+}
+#contact .contact-intro::before{content:"";position:absolute;left:1px;top:10px;bottom:10px;width:3px;border-radius:99px;background:linear-gradient(180deg,#75c8e8 4%,#54bdba 52%,#87d09b 95%);opacity:.8}
+#contact .contact-research{
+  position:relative;max-width:555px;margin:17px 0 0;padding:20px 26px 18px 24px;
+  border:0;border-radius:70px 26px 65px 30px;
+  background:radial-gradient(ellipse 87% 95% at 49% 46%,rgba(211,252,230,.67),rgba(228,251,245,.4) 60%,rgba(229,255,247,0) 100%);
+  box-shadow:none;
+}
+#contact .contact-research::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:2px;inset:8px auto 8px 3px;border-radius:50%;background:linear-gradient(#b0cb79,#43af92 50%,transparent)}
+#contact .contact-research::after{content:"";position:absolute;right:13px;top:-16px;height:62px;width:94px;border:1px solid rgba(83,156,110,.12);border-radius:52% 48% 50% 50%;transform:rotate(-26deg);pointer-events:none}
+#contact .contact-research-head{display:flex;align-items:center;gap:11px;margin-bottom:12px;position:relative;z-index:1}
+#contact .contact-announcement-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:15px 18px 15px 4px;color:#398765;background:linear-gradient(145deg,#f3ffe2,#e0ffed);border:1px solid #cce9d5}
+#contact .contact-announcement-icon svg{width:19px;height:19px}
+#contact .contact-research h3{font:800 11px/1.5 var(--display);letter-spacing:.11em;color:#3a8068;margin:0}
+#contact .contact-research p{font-size:13.1px;line-height:1.75;color:#52778c;margin:0;position:relative;z-index:1;max-width:525px}
+#contact .contact-research .contact-research-link{color:#24836b;font-weight:800;font-style:italic;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-color:#70bfa8;text-underline-offset:3px}
+#contact .contact-research .contact-research-link:hover{color:#17644e}
+#contact .contact-research p strong{color:#327b6a;font-weight:800}
+#contact .contact-orbit{position:static;display:flex;align-items:center;gap:9px;margin:16px 0 0 2px;width:auto;height:auto}
+#contact .contact-orbit span{display:block;width:12px;height:12px;background:#75f3c6;border-radius:50%}
+#contact .contact-orbit span:nth-child(2){width:18px;height:18px;background:#57d9ee}
+#contact .contact-orbit span:nth-child(3){width:13px;height:13px;background:#2c65ac}
+/* Keep six original contact links, same icons, and the existing PDF button. */
+@media (min-width:761px) and (max-height:810px){
+  #contact .contact-left h2{font-size:clamp(58px,6.2vw,87px);margin:15px 0 8px}
+  #contact .contact-research{margin-top:8px;padding-top:13px;padding-bottom:11px}
+  #contact .contact-left > p.contact-intro{padding-top:10px;padding-bottom:10px;margin-top:6px}
+  #contact .contact-orbit{margin-top:10px}
+}
+@media(max-width:760px){
+  #contact.contact-slide{overflow:visible}
+  #contact .contact-grid{grid-template-columns:1fr;gap:25px}
+  #contact .contact-left{padding:12px 0 8px;max-width:none}
+  #contact .contact-left h2{font-size:clamp(54px,11vw,78px);margin:13px 0 8px}
+  #contact .contact-left > p.contact-intro{margin-left:0;padding:14px 18px 17px;font-size:13px}
+  #contact .contact-research{max-width:none;padding:17px 18px 16px 20px;margin-top:15px}
+  #contact .contact-research h3{font-size:10px}
+  #contact .contact-research p{font-size:12.5px}
+  #contact .contact-orbit{margin-top:12px}
+  #contact .contact-graph-paper{width:70%;opacity:.35}
+}
+
+/* Mobile QA: prevent decorative contour overflow outside the rounded viewport. */
+@media screen and (max-width:760px){
+  html,body{max-width:100%;overflow-x:clip;}
+}
