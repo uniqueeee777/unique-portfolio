@@ -46,6 +46,27 @@ jobs:
           cp index.html app.js data.js styles.css portfolio-print.js portfolio-print.css dist/
           cp -R assets dist/assets
 
+      - name: Version website assets
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const version = process.env.GITHUB_SHA;
+          if (!/^[0-9a-f]{40}$/.test(version ?? '')) {
+            throw new Error('Missing or invalid commit SHA');
+          }
+          const file = 'dist/index.html';
+          let html = readFileSync(file, 'utf8');
+          for (const asset of ['styles.css', 'portfolio-print.css', 'data.js', 'app.js', 'portfolio-print.js']) {
+            const ref = `="${asset}"`;
+            if (html.split(ref).length !== 2) {
+              throw new Error(`Expected exactly one reference to ${asset}`);
+            }
+            html = html.replace(ref, `="${asset}?v=${version}"`);
+          }
+          writeFileSync(file, html, 'utf8');
+          console.log(`Versioned five website assets: ${version}`);
+          NODE
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
