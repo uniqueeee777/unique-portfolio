@@ -153,49 +153,173 @@ teaching: {
 
   courses: [
     {
-      id: "data-science",
-      name: "Data Science",
-      period: "2026",
-      label: "LEARNING MATERIALS",
-
-      description: "I prepare teaching notes in Indonesian and English and help students work through practical exercises. Video lessons for sessions 10–13 and a Kaggle-based project for session 14 are also in the works.",
-
-      action: "Explore materials",
-      popupTitle: "Teaching materials",
-      popupIntro: "A place for the learning notes and activities I have been preparing. Links will appear here once published.",
-
-      chips: [
-        "Indonesian & English",
-        "Video + Kaggle in progress"
+      "id": "data-science",
+      "name": "Data Science",
+      "period": "2026",
+      "label": "LEARNING MATERIALS",
+      "description": "I develop teaching materials that combine practical notes, guided exercises, and video-based explanations. Published RPubs resources and video lessons are available to explore, with a Kaggle-based final project coming soon.",
+      "action": "Explore materials",
+      "popupTitle": "Teaching materials",
+      "popupIntro": "Explore published teaching notes, video lessons, and the upcoming final project.",
+      "chips": [],
+      "noteTitle": "Published teaching resources",
+      "noteText": "Browse the materials and videos through the Explore materials popup.",
+      "resources": [
+        {
+          "title": "RPubs · teaching notes",
+          "detail": "Published teaching materials",
+          "status": "Published",
+          "url": "https://rpubs.com/unique777"
+        },
+        {
+          "title": "KNN & SVM · Data preparation",
+          "detail": "Video 1",
+          "status": "Published",
+          "url": "https://www.youtube.com/watch?v=OTE3W5jkCnI&t=68s"
+        },
+        {
+          "title": "KNN & SVM · Classification",
+          "detail": "Video 2",
+          "status": "Published",
+          "url": "https://www.youtube.com/watch?v=5shXjAoPBRI&t=50s"
+        },
+        {
+          "title": "KNN & SVR · Regression",
+          "detail": "Video 3",
+          "status": "Published",
+          "url": "https://www.youtube.com/watch?v=aA50Su-fIF4&t=77s"
+        },
+        {
+          "title": "Kaggle final project",
+          "detail": "Final practicum project",
+          "status": "Coming soon",
+          "url": ""
+        }
       ],
-
-      noteTitle: "Materials before the links",
-      noteText: "Will be added once they're ready to share.",
-
-      resources: [
+      "studioResources": [
         {
-          title: "Indonesian teaching notes",
-          detail: "Learning notes and practical exercises",
-          status: "Not published yet",
-          url: ""
+          "type": "rpubs",
+          "id": "1478643",
+          "name": "Introduction to SQL",
+          "description": "An introduction to SQL for querying and working with structured data.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478643",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478643"
         },
         {
-          title: "English teaching notes",
-          detail: "English-language learning materials",
-          status: "Not published yet",
-          url: ""
+          "type": "rpubs",
+          "id": "1478744",
+          "name": "Data Visualization",
+          "description": "Visual exploration and communication of data through graphics.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478744",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478744"
         },
         {
-          title: "Video lessons · Sessions 10–13",
-          detail: "YouTube learning videos",
-          status: "In production",
-          url: ""
+          "type": "rpubs",
+          "id": "1478745",
+          "name": "Linear Regression and Model Selection",
+          "description": "Linear regression and approaches to selecting predictive models.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478745",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478745"
         },
         {
-          title: "Kaggle project · Session 14",
-          detail: "A practicum project for the final meeting",
-          status: "In preparation",
-          url: ""
+          "type": "rpubs",
+          "id": "1478746",
+          "name": "EDA, Multicollinearity, and Binary Logistic Regression",
+          "description": "Exploratory analysis, multicollinearity, and binary logistic regression.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478746",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478746"
+        },
+        {
+          "type": "rpubs",
+          "id": "1478747",
+          "name": "Statistical Learning",
+          "description": "Core ideas in statistical learning for predictive modeling.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478747",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478747"
+        },
+        {
+          "type": "rpubs",
+          "id": "1478748",
+          "name": "Variable Selection in Predictive Modeling",
+          "description": "Approaches to selecting variables for predictive models.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478748",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478748"
+        },
+        {
+          "type": "rpubs",
+          "id": "1478730",
+          "name": "Feature Engineering and Data Pipeline",
+          "description": "Feature preparation and data pipelines for modeling.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478730",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478730"
+        },
+        {
+          "type": "rpubs",
+          "id": "1478703",
+          "name": "Distance-Based and Margin-Kernel-Based Learning",
+          "description": "Distance-based methods and margin- and kernel-based learning.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478703",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478703"
+        },
+        {
+          "type": "rpubs",
+          "id": "1478405",
+          "name": "Tree-Based Learning",
+          "description": "Tree-based approaches to statistical learning.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1478405",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1478405"
+        },
+        {
+          "type": "rpubs",
+          "id": "1479695",
+          "name": "Ensemble Tree-Based Learning",
+          "description": "Ensemble approaches built from tree-based learning models.",
+          "status": "ready",
+          "url": "https://rpubs.com/unique777/1479695",
+          "thumb": "https://image.thum.io/get/width/1000/crop/650/noanimate/https://rpubs.com/unique777/1479695"
+        },
+        {
+          "type": "youtube",
+          "id": "OTE3W5jkCnI",
+          "name": "Practicum 10 | Video 1: Data Understanding & Preparation – KNN and SVM",
+          "description": "Data understanding and preparation for KNN and SVM workflows in R.",
+          "status": "ready",
+          "url": "https://www.youtube.com/watch?v=OTE3W5jkCnI&t=68s",
+          "thumb": "https://i.ytimg.com/vi/OTE3W5jkCnI/hqdefault.jpg"
+        },
+        {
+          "type": "youtube",
+          "id": "5shXjAoPBRI",
+          "name": "Practicum 10 | Video 2: KNN and SVM Classification in R",
+          "description": "Step-by-step classification with KNN and SVM in R.",
+          "status": "ready",
+          "url": "https://www.youtube.com/watch?v=5shXjAoPBRI&t=50s",
+          "thumb": "https://i.ytimg.com/vi/5shXjAoPBRI/hqdefault.jpg"
+        },
+        {
+          "type": "youtube",
+          "id": "aA50Su-fIF4",
+          "name": "Practicum 10 | Video 3: KNN Regression and Support Vector Regression in R",
+          "description": "Working through KNN regression and support vector regression in R.",
+          "status": "ready",
+          "url": "https://www.youtube.com/watch?v=aA50Su-fIF4&t=77s",
+          "thumb": "https://i.ytimg.com/vi/aA50Su-fIF4/hqdefault.jpg"
+        },
+        {
+          "type": "kaggle",
+          "name": "Kaggle-based final project",
+          "description": "A hands-on final practicum project for session 14. The link will be added when published.",
+          "status": "soon",
+          "url": ""
         }
       ]
     },

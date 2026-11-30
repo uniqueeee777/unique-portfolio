@@ -3573,3 +3573,81 @@ body { background:linear-gradient(142deg,#e6f0ff 0%,#eef9ff 47%,#effff6 100%); }
 @media screen and (max-width:760px){
   html,body{max-width:100%;overflow-x:clip;}
 }
+
+
+/* 2026-12-01 — Teaching Data Science: approved Studio Navigator V3 only. */
+#teachCourseDialog.teach-studio-modal { width:min(1210px,calc(100vw - 36px)); max-height:calc(100dvh - 44px); border:1px solid #cde4e7; border-radius:28px; background:#fbfffe; }
+#teachCourseDialog.teach-studio-modal .teach-modal-head { padding:25px 34px 22px; background:radial-gradient(ellipse at 90% 10%,#e5fff2,transparent 36%),#fbfefd; border-top:4px solid transparent; border-image:linear-gradient(90deg,#194887,#6f85ed,#64c6fa,#52c9bf,#94ecb6) 1; }
+#teachCourseDialog.teach-studio-modal .teach-modal-head h3 { font-size:clamp(25px,3.1vw,36px); letter-spacing:-.045em; }
+#teachCourseDialog.teach-studio-modal .teach-modal-content { padding:26px 32px 33px; }
+#teachCourseDialog.teach-studio-modal .count-pill{color:#138792;font-size:11px;font-weight:900;letter-spacing:.04em;background:linear-gradient(90deg,#e6f7ff,#e5fff0);padding:8px 12px;border-radius:30px;border:1px solid #d2e8e7}
+#teachCourseDialog.teach-studio-modal .layout-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+#teachCourseDialog.teach-studio-modal .eyebrow{font-size:11px;letter-spacing:.13em;font-weight:900;text-transform:uppercase;color:#287b8e}
+#teachCourseDialog.teach-studio-modal .description{font-size:12px;color:#7b95a4;line-height:1.6}
+#teachCourseDialog.teach-studio-modal .thumb{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(125deg,#e8f3fa,#eaffef);overflow:hidden;border-radius:14px;border:1px solid #cde5ea;flex:none;isolation:isolate}
+#teachCourseDialog.teach-studio-modal .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#e5f4f5}
+#teachCourseDialog.teach-studio-modal .thumb:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(9,44,61,.09));pointer-events:none}
+#teachCourseDialog.teach-studio-modal .thumb .thumb-source{position:absolute;left:10px;top:10px;background:#fffffff0;color:#205678;padding:5px 8px;font-size:9px;letter-spacing:.07em;font-weight:900;border-radius:7px;box-shadow:0 3px 10px #164b6112;z-index:2}
+#teachCourseDialog.teach-studio-modal .play-icon{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:31px;border-radius:11px;background:#e82e30;color:white;font-size:15px;font-weight:900;box-shadow:0 5px 19px #2a36404b}
+#teachCourseDialog.teach-studio-modal .thumb.is-youtube{aspect-ratio:16/9}
+#teachCourseDialog.teach-studio-modal .resource-type{font-size:10px;letter-spacing:.08em;font-weight:900;text-transform:uppercase;color:#2d93a5}
+#teachCourseDialog.teach-studio-modal .status-soft{font-size:10px;background:#e7f7f2;color:#26876e;border:1px solid #d0eadc;border-radius:99px;padding:6px 9px;font-weight:800}
+#teachCourseDialog.teach-studio-modal .status-soon{font-size:10px;background:#f0f5f7;color:#7994a3;border:1px solid #dae6ec;border-radius:99px;padding:6px 9px;font-weight:800}
+#teachCourseDialog.teach-studio-modal .studio{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;min-height:530px}
+#teachCourseDialog.teach-studio-modal .studio-sidebar{border:1px solid #d6e9ec;border-radius:22px;background:linear-gradient(160deg,#f7fdff,#f0fff6);padding:17px 13px 18px;display:flex;flex-direction:column;min-width:0;max-height:620px}
+#teachCourseDialog.teach-studio-modal .studio-sidebar h3{margin:0 0 5px;font-size:19px;letter-spacing:-.035em;padding:0 9px}
+#teachCourseDialog.teach-studio-modal .studio-sidebar p{font-size:11px;color:#7d9cab;padding:0 9px;margin:0 0 10px}
+#teachCourseDialog.teach-studio-modal .studio-kind{display:flex;gap:5px;flex-wrap:wrap;padding:0 4px;margin:8px 0 12px}
+#teachCourseDialog.teach-studio-modal .studio-kind button{background:#fff;border:1px solid #d6e9ea;border-radius:9px;padding:9px;font-size:10px;font-weight:900;color:#608697}
+#teachCourseDialog.teach-studio-modal .studio-kind button.active{background:#d8f7ef;color:#187c82;border-color:#a1dfd0}
+#teachCourseDialog.teach-studio-modal .studio-menu{overflow:auto;min-height:0;padding:2px 3px}
+#teachCourseDialog.teach-studio-modal .studio-item{display:flex;width:100%;text-align:left;gap:10px;align-items:center;border:1px solid transparent;border-radius:13px;padding:8px;background:transparent;margin-bottom:5px;color:#3d7085}
+#teachCourseDialog.teach-studio-modal .studio-item.selected{border-color:#c2e4e2;background:white;box-shadow:0 5px 14px #227d9511}
+#teachCourseDialog.teach-studio-modal .studio-item:hover{background:#fff}
+#teachCourseDialog.teach-studio-modal .studio-item .thumb{width:68px;height:49px;border-radius:8px;aspect-ratio:auto}
+#teachCourseDialog.teach-studio-modal .studio-item small{display:block;font-size:10px;font-weight:800;color:#1b5e78}
+#teachCourseDialog.teach-studio-modal .studio-item b{display:block;font-size:11px;color:#1f435e;margin-bottom:3px}
+#teachCourseDialog.teach-studio-modal .studio-stage{border:1px solid #daeaed;border-radius:23px;background:#fff;padding:23px;min-width:0;display:flex;flex-direction:column}
+#teachCourseDialog.teach-studio-modal .studio-stage .thumb{aspect-ratio:16/8;border-radius:19px;min-height:160px}
+#teachCourseDialog.teach-studio-modal .studio-stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:21px 0 9px}
+#teachCourseDialog.teach-studio-modal .studio-stage h3{font-size:clamp(22px,2.6vw,33px);margin:6px 0 7px;letter-spacing:-.045em;color:#173e5a}
+#teachCourseDialog.teach-studio-modal .studio-stage p{font-size:13px;line-height:1.6;color:#7a99aa;margin:0 0 21px}
+#teachCourseDialog.teach-studio-modal .studio-action{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(105deg,#155f96,#18a6a4);color:white;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 8px 18px #157f9b26}
+#teachCourseDialog.teach-studio-modal .studio-id{color:#91a9b5;font-size:11px}
+#teachCourseDialog.teach-studio-modal .studio-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:auto;padding-top:20px;border-top:1px solid #e1eaef;font-size:11px;color:#8aa1b0}
+@media (max-width:1060px){
+#teachCourseDialog.teach-studio-modal .studio{grid-template-columns:260px minmax(0,1fr)}
+}
+@media (max-width:760px){
+#teachCourseDialog.teach-studio-modal .studio{grid-template-columns:1fr}
+#teachCourseDialog.teach-studio-modal .studio-sidebar{max-height:none}
+#teachCourseDialog.teach-studio-modal .studio-menu{display:flex;overflow-x:auto;gap:7px;padding-bottom:6px}
+#teachCourseDialog.teach-studio-modal .studio-item{min-width:142px;flex-direction:column;align-items:stretch;margin-bottom:0}
+#teachCourseDialog.teach-studio-modal .studio-item .thumb{width:100%;height:65px}
+#teachCourseDialog.teach-studio-modal .studio-stage{padding:15px}
+#teachCourseDialog.teach-studio-modal .studio-stage .thumb{min-height:180px}
+}
+#teachCourseDialog.teach-studio-modal .studio-item-label{min-width:0}
+#teachCourseDialog.teach-studio-modal .studio-item-label b{line-height:1.35;overflow-wrap:anywhere}
+#teachCourseDialog.teach-studio-modal .studio-item small{font-size:10px;color:#799ba5;font-weight:650}
+#teachCourseDialog.teach-studio-modal .studio-stage .thumb img{object-position:top}
+#teachCourseDialog.teach-studio-modal .studio-stage-head{flex-wrap:wrap}
+#teachCourseDialog.teach-studio-modal .studio-stage h3{line-height:1.22;overflow-wrap:anywhere}
+#teachCourseDialog.teach-studio-modal .project-art{width:100%;min-height:240px;border:1px solid #d3ebea;border-radius:19px;background:radial-gradient(ellipse at 80% 12%,#cbfbd4,transparent 43%),linear-gradient(150deg,#e6f5ff,#e2fff1);display:flex;align-items:center;justify-content:center;gap:12px;color:#35958b;font-size:13px;letter-spacing:.12em;font-weight:900}
+#teachCourseDialog.teach-studio-modal .project-art span{font-size:54px}
+#teachCourseDialog.teach-studio-modal .coming-mini{width:68px;height:49px;display:grid;place-items:center;border-radius:9px;background:#e8f9f2;color:#2c9d8a;font-size:25px}
+@media (max-width:760px){
+#teachCourseDialog.teach-studio-modal .project-art{min-height:180px}
+#teachCourseDialog.teach-studio-modal .studio-item-label{width:100%}
+}
+#teachCourseDialog.teach-studio-modal .studio-item .thumb { flex:none; }
+#teachCourseDialog.teach-studio-modal .studio-item { min-width:0; }
+#teachCourseDialog.teach-studio-modal .studio-kind button:focus-visible,#teachCourseDialog.teach-studio-modal .studio-item:focus-visible { outline:2px solid #719fda; outline-offset:2px; }
+@media(max-width:760px){
+ #teachCourseDialog.teach-studio-modal {width:calc(100vw - 18px);max-height:calc(100dvh - 18px);border-radius:17px;}
+ #teachCourseDialog.teach-studio-modal .teach-modal-head {padding:16px 19px 14px;}
+ #teachCourseDialog.teach-studio-modal .teach-modal-content {padding:16px 12px 22px;}
+ #teachCourseDialog.teach-studio-modal .studio-item {width:142px;flex:0 0 142px;}
+ #teachCourseDialog.teach-studio-modal .studio-stage .thumb {min-height:0;}
+ #teachCourseDialog.teach-studio-modal .studio-bottom {flex-wrap:wrap;}
+}

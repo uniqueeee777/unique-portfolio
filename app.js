@@ -1162,6 +1162,77 @@ byId('teachViewport')?.addEventListener('click', () => {
   const courseDialog = byId('teachCourseDialog');
   const courses = t.courses || [];
 
+  // Data Science only — user-approved Studio Navigator V3.
+  const content = byId('teachCourseContent');
+  let materials = [], studioKind = 'rpubs', selected = 0;
+  function fallbackArt(r){
+   const yt=r.type==='youtube';
+   const title=r.name;
+   const tones={
+    SQL:['#0e4d8c','#0caeab'], Visualization:['#2858a4','#5eb8c9'], Regression:['#16568c','#6d85dc'],
+    EDA:['#255d89','#2eb5b5'],Learning:['#075b76','#35aa85'], Selection:['#194f91','#8a8de1'],
+    Feature:['#175e86','#29b7a7'], Distance:['#2c468a','#6a9be0'], Tree:['#326a6b','#7eae77'],
+    Additional:['#697e9c','#66c2b1'], Practicum:['#753f70','#c56c9d']
+   };
+   const k=Object.keys(tones).find(k=>title.includes(k))||(yt?'Practicum':'Additional');
+   const [main,end]=tones[k];
+   const lines=[];const words=title.replace(/^Practicum 10\s*\|\s*Video\s*\d+:?\s*/i,'').split(' ');
+   let line='';for(const word of words){if((line+' '+word).trim().length>26&&line){lines.push(line);line=word;}else{line=(line+' '+word).trim()}}if(line)lines.push(line);
+   const fs=title.length>65?'25':'30';
+   const text=lines.slice(0,4).map((s,i)=>`<text x="68" y="${300+i*47}" fill="#fff" font-size="${fs}" font-family="Arial, sans-serif" font-weight="700">${escapeSVG(s)}</text>`).join('');
+   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620"><defs><linearGradient id="g" x2=".92" y2="1"><stop stop-color="${main}"/><stop offset="1" stop-color="${end}"/></linearGradient></defs><rect width="1000" height="620" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-opacity=".18"><circle cx="884" cy="85" r="290" stroke-width="3"/><circle cx="884" cy="85" r="232" stroke-width="2"/><circle cx="884" cy="85" r="176" stroke-width="2"/><path d="M0 565C260 455 510 600 1000 450" stroke-width="4"/></g><rect x="66" y="63" width="${yt?230:235}" height="48" rx="24" fill="#fff" opacity=".17"/><text x="90" y="94" fill="#fff" font-size="21" font-family="Arial" font-weight="700" letter-spacing="2">${yt?'VIDEO LESSON':'RPUBS MATERIAL'}</text><path d="M65 158H355" stroke="#fff" stroke-opacity=".36" stroke-width="3"/>${text}<text x="68" y="555" fill="#fff" opacity=".78" font-size="23" font-family="Arial">DATA SCIENCE · IPB UNIVERSITY</text></svg>`;
+   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  function escapeSVG(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function picture(r){return `<div class="thumb ${r.type==='youtube'?'is-youtube':''}"><img alt="Preview thumbnail for ${esc(r.name)}" src="${esc(fallbackArt(r))}" loading="eager" data-thumbnail-source="fallback" data-remote="${esc(r.thumb)}"/><span class="thumb-source">${r.type==='youtube'?'YOUTUBE':'RPUBS'}</span>${r.type==='youtube'?'<span class="play-icon" aria-hidden="true">▶</span>':''}</div>`;}
+  function itemList(){return materials.filter(r=>r.type===studioKind);}
+  function statusText(r){return r.status==='soon'?'COMING SOON':r.status==='loading'?'READING TITLE':r.status==='missing'?'TITLE UNAVAILABLE':r.status==='unverified'?'TITLE PENDING':'AVAILABLE';}
+  function sourceInfo(r){return r.type==='youtube'?'YouTube lesson':r.type==='rpubs'?'RPubs · teaching notes':'Final practicum project';}
+  function studio(){
+   const list=itemList();if(!list.length)return `<p>No resources in this category yet.</p><button type="button" data-studio-kind="rpubs">Back to notes</button>`;selected=Math.max(0,Math.min(selected,list.length-1));const r=list[selected];
+   const promo=r.type==='kaggle'?'<div class="project-art" aria-hidden="true"><span>✳</span><b>PROJECT IN PREPARATION</b></div>':picture(r);
+   const p=r.description;
+   return `<div class="layout-header"><div><div class="eyebrow">STUDIO NAVIGATOR</div><div class="description">Select a material or video to view its thumbnail and short description.</div></div><span class="count-pill">${materials.filter(r=>r.type==='rpubs').length} RPubs · ${materials.filter(r=>r.type==='youtube').length} videos · ${materials.filter(r=>r.type==='kaggle').length} project</span></div><div class="studio"><aside class="studio-sidebar"><h3>Resource browser</h3><p>Browse the materials by category.</p><div class="studio-kind"><button type="button" data-studio-kind="rpubs" aria-pressed="${studioKind==='rpubs'}" class="${studioKind==='rpubs'?'active':''}">RPubs · ${materials.filter(r=>r.type==='rpubs').length}</button><button type="button" data-studio-kind="youtube" aria-pressed="${studioKind==='youtube'}" class="${studioKind==='youtube'?'active':''}">Videos · ${materials.filter(r=>r.type==='youtube').length}</button><button type="button" data-studio-kind="kaggle" aria-pressed="${studioKind==='kaggle'}" class="${studioKind==='kaggle'?'active':''}">Kaggle · soon</button></div><nav class="studio-menu" aria-label="Teaching materials">${list.map((x,i)=>`<button type="button" class="studio-item ${i===selected?'selected':''}" data-studio-item="${i}" aria-current="${i===selected?'true':'false'}">${x.type==='kaggle'?'<div class="coming-mini">✳</div>':picture(x)}<span class="studio-item-label"><b>${esc(x.name)}</b><small>${esc(sourceInfo(x))}</small></span></button>`).join('')}</nav></aside><article class="studio-stage">${promo}<div class="studio-stage-head"><div><span class="resource-type">${r.type==='kaggle'?'FINAL PROJECT / KAGGLE':r.type==='youtube'?'VIDEO LESSON / YOUTUBE':'TEACHING NOTES / RPUBS'}</span><h3>${esc(r.name)}</h3></div><span class="${r.status==='soon'?'status-soon':'status-soft'}">${statusText(r)}</span></div><p>${esc(p)}</p>${validLink(r.url)?`<a class="studio-action" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${r.type==='youtube'?'Watch video':'Open RPubs material'} <span>↗</span></a>`:''}<div class="studio-bottom"><span>${esc(sourceInfo(r))}</span><span>DATA SCIENCE · IPB UNIVERSITY</span></div></article></div>`;
+  }
+  function hydrateThumbnails(){
+   for(const el of content.querySelectorAll('img[data-remote]')){
+    const trySources=[el.dataset.remote];
+    if(el.dataset.remote.includes('image.thum.io/get/')){
+     const orig=el.dataset.remote.split('/https://rpubs.com/')[1];
+     if(orig)trySources.push('https://s0.wp.com/mshots/v1/'+encodeURIComponent('https://rpubs.com/'+orig)+'?w=1000');
+    }
+    const tryNext=(i)=>{
+     if(i>=trySources.length)return; // keep visible, source-specific fallback cover
+     const probe=new Image();
+     probe.onload=()=>{if(el.isConnected && probe.naturalWidth>100){el.src=trySources[i];el.dataset.thumbnailSource="original";}else if(el.isConnected)tryNext(i+1);};
+     probe.onerror=()=>tryNext(i+1);
+     probe.src=trySources[i];
+    };tryNext(0);
+   }
+  }
+  function renderStudio() {
+    const menu = content.querySelector('.studio-menu');
+    const scrollTop = menu?.scrollTop || 0, scrollLeft = menu?.scrollLeft || 0;
+    const focus = document.activeElement;
+    const kindFocus = focus?.dataset?.studioKind;
+    const itemFocus = focus?.dataset?.studioItem;
+    content.innerHTML = studio();
+    hydrateThumbnails();
+    const newMenu = content.querySelector('.studio-menu');
+    if (newMenu) { newMenu.scrollTop = scrollTop; newMenu.scrollLeft = scrollLeft; }
+    if (kindFocus) content.querySelector(`[data-studio-kind="${kindFocus}"]`)?.focus({preventScroll:true});
+    else if (itemFocus !== undefined) content.querySelector(`[data-studio-item="${itemFocus}"]`)?.focus({preventScroll:true});
+  }
+  content.addEventListener('click', e => {
+    if (!courseDialog.classList.contains('teach-studio-modal')) return;
+    const button = e.target.closest('button[data-studio-kind],button[data-studio-item]');
+    if (!button) return;
+    if (button.dataset.studioKind) { studioKind = button.dataset.studioKind; selected = 0; }
+    else selected = Number(button.dataset.studioItem);
+    renderStudio();
+  });
+
+
   section.querySelectorAll('[data-teach-course]').forEach(button => {
     button.addEventListener('click', () => {
       const i = Number(button.dataset.teachCourse);
@@ -1173,6 +1244,17 @@ byId('teachViewport')?.addEventListener('click', () => {
 
       byId('teachCourseTitle').textContent =
         course.popupTitle || 'Resources';
+
+      const useStudio = course.id === 'data-science' && Array.isArray(course.studioResources) && course.studioResources.length > 0;
+      courseDialog.classList.toggle('teach-studio-modal', useStudio);
+      if (useStudio) {
+        materials = course.studioResources;
+        studioKind = 'rpubs';
+        selected = 0;
+        renderStudio();
+        courseDialog.showModal();
+        return;
+      }
 
       const intro = `
         <p class="teach-popup-intro">
