@@ -255,3 +255,21 @@
  #portfolio-print-root #pdf-contact .contact-link a{font-size:12px!important;}
  #portfolio-print-root #pdf-contact .signature{font-size:19px!important;margin-top:14px!important;}
 }
+
+/* Contact Hybrid Professional — page 08 only, static PDF links. */
+@media print {
+ #portfolio-print-root #pdf-contact .pdf-contact-hybrid{min-width:0!important;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-direct{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #ffffff44;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-direct > div{min-width:0;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-direct strong{display:block;font-size:9px;letter-spacing:.09em;color:#b9ebf2;line-height:1.4;margin-bottom:3px;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-direct a{font-weight:800;font-size:12px;overflow-wrap:anywhere;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ffffff24;flex:none;color:white;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-group{padding:13px 0 0;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-title{font-size:9.5px;font-weight:900;letter-spacing:.09em;color:#b4eee6;margin-bottom:9px;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:13px;border-bottom:1px solid #ffffff44;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-platform{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px;border-radius:10px;background:#ffffff12;border:1px solid #ffffff20;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-name{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.35;overflow-wrap:anywhere;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-name svg{flex:0 0 16px;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-platform small{font-size:9.5px;color:#d3eaf6;line-height:1.35;overflow-wrap:anywhere;}
+ #portfolio-print-root #pdf-contact .pdf-hybrid-social{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;}
+}

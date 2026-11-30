@@ -949,6 +949,12 @@ function renderCertificates() {
   function renderContact() {
     const p=data.profile;
     const announceIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5V7.5c0-.6.4-1 1-1h1.2l7.2-2.7c.7-.3 1.6.2 1.6 1v13.4c0 .8-.8 1.3-1.6 1L6.2 16.5H5c-.6 0-1-.4-1-1v-4Z"/><path d="M15 8.5c1.6.4 3 1.7 3 3.5s-1.4 3.1-3 3.5"/><path d="M6.5 16.5 8 20h2"/></svg>`;
+    const platformIcons = {
+      github: '<path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 5.5-1.7 5.5-5.3a4.2 4.2 0 0 0-1.1-2.9A5 5 0 0 0 18 3s-1.2-.4-4 1.2a14 14 0 0 0-4 0C7.2 2.6 6 3 6 3a5 5 0 0 0-.4 4.1A4.2 4.2 0 0 0 4.5 10c0 3.6 2.2 4.9 5.5 5.3A3.5 3.5 0 0 0 9 18v4"/>',
+      tableau: '<path d="M3 3v18h18M7 16v-4m5 4V9m5 7V5M7 8l5-4 5-1"/>'
+    };
+    const platformIcon = kind => platformIcons[kind] ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${platformIcons[kind]}</svg>` : icon(kind);
+    const platform = (name,description,target,kind) => validLink(target) ? `<a class="contact-platform" href="${esc(target)}" target="_blank" rel="noopener noreferrer"><span class="contact-platform-name">${platformIcon(kind)}<span>${esc(name)} <span aria-hidden="true">↗</span></span></span><span class="contact-platform-description">${esc(description)}</span></a>` : '';
     return `<section class="slide contact-slide" id="contact">
       <div class="contact-graph-paper" aria-hidden="true"></div>
       <div class="contact-grid">
@@ -962,13 +968,19 @@ function renderCertificates() {
           </div>
           <div class="contact-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
         </div>
-        <div class="contact-panel"><div class="contact-panel-top"><span>CONNECT WITH ME</span><span>↗</span></div>
+        <div class="contact-panel contact-hybrid"><div class="contact-panel-top"><span>CONNECT WITH ME</span><span>↗</span></div>
           ${contactRow('LinkedIn',p.name,p.linkedin)}
-          ${p.email?contactRow('Email',p.email,`mailto:${p.email}`):''}
-          ${p.github?contactRow('GitHub','Research code',p.github):''}
-          ${p.googleScholar?contactRow('Google Scholar','Research publications',p.googleScholar):''}
-          ${p.instagram?contactRow('Instagram','@uniquedsyrre',p.instagram):''}
-          ${p.tableau?contactRow('Tableau','Tableau Public',p.tableau):''}
+          ${p.email?contactRow('Email','Email me',`mailto:${p.email}`):''}
+          <div class="contact-group" role="group" aria-label="Research and digital work">
+            <h3 class="contact-group-title">RESEARCH &amp; DIGITAL WORK</h3>
+            <div class="contact-platform-grid">
+              ${platform('Google Scholar','Research publications',p.googleScholar,'scholar')}
+              ${platform('GitHub','Research code',p.github,'github')}
+              ${platform('RPubs','Teaching materials',p.rpubs,'book')}
+              ${platform('Tableau','Data visualization',p.tableau,'tableau')}
+            </div>
+          </div>
+          ${validLink(p.instagram)?`<div class="contact-group contact-social" role="group" aria-label="Social"><h3 class="contact-group-title">SOCIAL</h3><a class="contact-social-link" href="${esc(p.instagram)}" target="_blank" rel="noopener noreferrer"><span class="contact-symbol">${icon('instagram')}</span><span>Instagram <span aria-hidden="true">↗</span></span></a></div>`:''}
           ${p.cv?link(p.cv,'Download CV','contact-cta'):''}
           <button type="button" class="contact-pdf-button" onclick="window.print()">↓ Save as PDF</button>
           <div class="contact-sig">${esc(p.name)}</div>

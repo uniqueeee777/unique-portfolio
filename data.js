@@ -24,6 +24,7 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/unique-desyrre-a-resiloy/",
     github: "https://github.com/uniqueeee777",
     googleScholar: "https://scholar.google.com/citations?user=_VwROn8AAAAJ&hl=en",
+    rpubs: "https://rpubs.com/unique777",
     instagram: "https://www.instagram.com/uniquedsyrre/?hl=en",
     tableau: "https://public.tableau.com/app/profile/unique.resiloy/vizzes", 
     cv: "assets/Unique Desyrre A. Resiloy-CVupdate.pdf"

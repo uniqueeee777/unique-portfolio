@@ -94,15 +94,21 @@
    </div>
    <p class="pdf-project-disclaimer">Projects shown here are prototypes, learning activities, or concepts—not completed public deployments.</p>
  `,{label:'PROJECT LAB'});
- const printContacts=[
-   ['LINKEDIN',d.profile.linkedin,d.profile.name],
-   ['EMAIL','mailto:'+d.profile.email,d.profile.email],
-   ['GITHUB',d.profile.github,'Research code'],
-   ['GOOGLE SCHOLAR',d.profile.googleScholar,'Research publications'],
-   ['INSTAGRAM',d.profile.instagram,'@uniquedsyrre'],
-   ['TABLEAU',d.profile.tableau,'Tableau Public']
- ];
- const contactLinks=printContacts.filter(x=>url(x[1])).map(([t,h,label])=>`<div class="contact-link"><div><strong>${t}</strong><a href="${esc(h)}">${esc(label)} ↗</a></div><span aria-hidden="true">↗</span></div>`).join('');
+ const printContactIcons={
+   link:'<path d="M10 13l4-4M8 16l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>',
+   mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+   scholar:'<path d="M2 10.2 12 4l10 6.2-10 6.2-10-6.2Z M6 13v4.3c3.7 3.1 8.3 3.1 12 0V13M22 10v6"/>',
+   github:'<path d="M9 19c-4 1.5-4-2-6-2.5M15 22v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 5.5-1.7 5.5-5.3a4.2 4.2 0 0 0-1.1-2.9A5 5 0 0 0 18 3s-1.2-.4-4 1.2a14 14 0 0 0-4 0C7.2 2.6 6 3 6 3a5 5 0 0 0-.4 4.1A4.2 4.2 0 0 0 4.5 10c0 3.6 2.2 4.9 5.5 5.3A3.5 3.5 0 0 0 9 18v4"/>',
+   book:'<path d="M12 7c-2.6-2-5.3-2.5-9-2v13c4-.4 6.5.1 9 2 2.5-1.9 5-2.4 9-2V5c-3.7-.5-6.4 0-9 2Z M12 7v13"/>',
+   chart:'<path d="M3 3v18h18M7 16v-4m5 4V9m5 7V5M7 8l5-4 5-1"/>',
+   instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/>'
+ };
+ const printContactIcon=k=>`<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${printContactIcons[k]}</svg>`;
+ const printDirect=[['LINKEDIN',d.profile.linkedin,d.profile.name,'link'],['EMAIL',d.profile.email?'mailto:'+d.profile.email:'','Email me','mail']];
+ const printPlatforms=[['Google Scholar',d.profile.googleScholar,'Research publications','scholar'],['GitHub',d.profile.github,'Research code','github'],['RPubs',d.profile.rpubs,'Teaching materials','book'],['Tableau',d.profile.tableau,'Data visualization','chart']];
+ const contactLinks=printDirect.filter(x=>url(x[1])).map(([t,h,label,k])=>`<div class="pdf-hybrid-direct"><span class="pdf-hybrid-icon">${printContactIcon(k)}</span><div><strong>${esc(t)}</strong><a href="${esc(h)}">${esc(label)} ↗</a></div></div>`).join('');
+ const contactPlatforms=printPlatforms.filter(x=>url(x[1])).map(([t,h,label,k])=>`<a class="pdf-hybrid-platform" href="${esc(h)}"><span class="pdf-hybrid-name">${printContactIcon(k)}<b>${esc(t)} ↗</b></span><small>${esc(label)}</small></a>`).join('');
+ const contactSocial=url(d.profile.instagram)?`<div class="pdf-hybrid-group"><div class="pdf-hybrid-title">SOCIAL</div><a class="pdf-hybrid-social" href="${esc(d.profile.instagram)}"><span class="pdf-hybrid-icon">${printContactIcon('instagram')}</span>Instagram ↗</a></div>`:'';
  const contact=wrap('pdf-contact',`<div class="contact-layout">
    <div class="pdf-contact-left">
      <div class="sheet-tag">08 / KEEP IN TOUCH</div>
@@ -114,7 +120,7 @@
      </div>
      <div class="contact-dots"><span></span><span></span><span></span></div>
    </div>
-   <div class="contact-panel"><div class="overline">CONNECT WITH ME</div>${contactLinks}<div class="signature">${esc(d.profile.name)}</div></div>
+   <div class="contact-panel pdf-contact-hybrid"><div class="overline">CONNECT WITH ME</div>${contactLinks}<div class="pdf-hybrid-group"><div class="pdf-hybrid-title">RESEARCH &amp; DIGITAL WORK</div><div class="pdf-hybrid-grid">${contactPlatforms}</div></div>${contactSocial}<div class="signature">${esc(d.profile.name)}</div></div>
  </div>`,{label:'CONTACT'});
  const printRoot=document.createElement('main');
  printRoot.id='portfolio-print-root';
