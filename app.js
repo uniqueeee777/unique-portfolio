@@ -1393,13 +1393,13 @@ initTeaching();
       <button type="button" class="pw-tab"
         role="tab"
         data-pw-writing-tab="published"
-        aria-selected="false">
+        aria-selected="true">
         Published Articles
       </button>
       <button type="button" class="pw-tab"
         role="tab"
         data-pw-writing-tab="current"
-        aria-selected="true">
+        aria-selected="false">
         Current Writing
       </button>
     `;
@@ -1853,9 +1853,11 @@ function showCurrentWriting(index) {
         if (open.dataset.pwOpen === 'science') {
           drawScience(); scientific.showModal();
         } else {
+          currentArticle = 0;
           currentWritingIndex = 0;
-          setWritingTab('current');
+          setWritingTab('published');
           articleDialog.showModal();
+          articleDialog.querySelector('.pw-article-layout').scrollTop = 0;
         }
         return;
       }
@@ -1872,6 +1874,7 @@ function showCurrentWriting(index) {
 
       if (writingTab) {
         setWritingTab(writingTab.dataset.pwWritingTab);
+        articleDialog.querySelector('.pw-article-layout').scrollTop = 0;
         return;
       }
 
@@ -1881,11 +1884,13 @@ function showCurrentWriting(index) {
 
       if (pending) {
         showCurrentWriting(Number(pending.dataset.pwCurrent));
+        if (window.matchMedia('(max-width: 840px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches) currentArea.scrollIntoView({block:'start', behavior:'auto'});
         return;
       }
       const a = event.target.closest('[data-pw-article]');
       if (a) {
         showArticle(Number(a.dataset.pwArticle));
+        if (window.matchMedia('(max-width: 840px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches) $('pwPreviewArea').scrollIntoView({block:'start', behavior:'auto'});
         return;
       }
       if (event.target.closest('[data-pw-education]')) {

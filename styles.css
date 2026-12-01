@@ -3679,3 +3679,48 @@ body { background:linear-gradient(142deg,#e6f0ff 0%,#eef9ff 47%,#effff6 100%); }
  #contact .contact-hybrid .contact-platform-description {font-size:10px;}
 }
 @media(prefers-reduced-motion:reduce){#contact .contact-hybrid .contact-platform{transition:none;}}
+
+/* Data-Driven Writing only: prevent the mobile dialog body from collapsing.
+   Keep a definite viewport-bounded height, with one scrollable content area. */
+@media screen and (max-width:840px), screen and (hover:none) and (pointer:coarse) and (max-height:500px) {
+  #pwArticleDialog[open] {
+    height: min(780px, calc(100vh - 24px));
+    height: min(780px, calc(100dvh - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    width: calc(100vw - 20px);
+    margin: auto;
+    overflow: hidden;
+  }
+  #pwArticleDialog .pw-dialog-heading,
+  #pwArticleDialog .pw-tabbar { flex: 0 0 auto; }
+  #pwArticleDialog .pw-article-layout {
+    display: block;
+    flex: 1 1 0px;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+  #pwArticleDialog .pw-article-list {
+    width: 100%; max-height: none; overflow: visible;
+  }
+  #pwArticleDialog .pw-preview-area:not([hidden]) {
+    display: block; width: 100%; min-height: 0; overflow: visible;
+  }
+  #pwArticleDialog .pw-writing-sheet { min-height: 0; }
+  #pwArticleDialog .pw-article-option,
+  #pwArticleDialog .pw-writing-option,
+  #pwArticleDialog .pw-browser,
+  #pwArticleDialog .pw-writing-sheet { overflow-wrap: anywhere; }
+  #pwArticleDialog .pw-window-dots { flex-shrink: 0; }
+  #pwArticleDialog .pw-browser-url { min-width: 0; }
+  #pwArticleDialog .pw-tabbar { flex-wrap: nowrap; gap: 5px; }
+  #pwArticleDialog .pw-tab { flex: 1 1 0; min-width: 0; white-space: normal; padding: 10px 6px; }
+}
+@media screen and (max-height:420px) and (max-width:840px), screen and (hover:none) and (pointer:coarse) and (max-height:420px) {
+  #pwArticleDialog .pw-dialog-heading { padding: 10px 14px; }
+  #pwArticleDialog .pw-tabbar { padding: 7px 12px; }
+}
