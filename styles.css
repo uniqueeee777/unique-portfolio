@@ -3724,3 +3724,13 @@ body { background:linear-gradient(142deg,#e6f0ff 0%,#eef9ff 47%,#effff6 100%); }
   #pwArticleDialog .pw-dialog-heading { padding: 10px 14px; }
   #pwArticleDialog .pw-tabbar { padding: 7px 12px; }
 }
+
+
+/* U_ARENA_ORGANIC_V22 — only Project Lab and Teaching shortcut */
+#dashboard-lab [data-arena-cover]{display:block;width:100%;min-width:0;flex:1 0 auto}
+#dashboard-lab.u-arena-integrated{padding-top:0;gap:0;justify-content:flex-start}
+#experience-1 .teach-course-actions:has(.u-arena-teaching-link){flex-wrap:wrap}
+#experience-1 .u-arena-teaching-link,#teachCourseDialog .u-arena-teaching-link{background:linear-gradient(125deg,#e5f4ff,#e1f9ef);color:#167d85;border:1px solid #b6dfe9;border-radius:99px;padding:9px 15px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;max-width:100%;white-space:normal}
+#teachCourseDialog .u-arena-studio-link{margin:0 0 12px;display:flex;justify-content:flex-end}
+#u-arena-popup-host{position:relative;z-index:1000;height:0}
+@media print{#u-arena-popup-host,[data-arena-cover],.u-arena-teaching-link{display:none!important}}

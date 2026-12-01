@@ -142,3 +142,27 @@
  console.info('Portfolio PDF ready: 8 A4-landscape pages.');
 
 })();
+
+
+/* U_ARENA_ORGANIC_V22 — only PDF Teaching and Project Lab */
+(() => {
+ 'use strict';
+ const root=document.getElementById('portfolio-print-root');
+ const lab=root?.querySelector('#pdf-projectlab .sheet-inner');
+ const courses=root?.querySelector('#pdf-teaching .teach-course .teach-resource');
+ const projects=window.PORTFOLIO_DATA?.projectLab;
+ if(!lab||!courses||!Array.isArray(projects)||projects.length!==3||lab.querySelector('.arena-pdf-feature')){console.error('Arena print: required anchors missing or already installed');return;}
+ const feature=lab.querySelector('.pdf-project-feature'), secondary=lab.querySelector('.pdf-project-secondary');
+ if(!feature||!secondary){console.error('Arena print: Project Lab anchors missing');return;}
+ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const url='https://uniqueeee777.github.io/unique-portfolio/assets/live-quiz-arena/index.html';
+ const summary=document.createElement('article');summary.className='arena-pdf-feature';
+ summary.innerHTML=`<div><div class="arena-pdf-kicker">EDUCATIONAL TECHNOLOGY · CLASSROOM-TESTED</div><h3>U. Live Quiz Arena <em>— Data Science × Play.</em></h3><p><b>Interactive Assessment &amp; Learning Analytics Platform.</b> Bilingual CART quizzes, individual timers, server-side scoring, instructor monitoring and post-assessment feedback.</p><p>20 registered participants · 10 assessment items · 4 perfect scores in one documented session.</p><p>JavaScript · Node.js · Netlify Functions · Supabase · PostgreSQL</p><a href="${url}">View project &amp; demonstration ↗</a></div><img src="assets/live-quiz-arena/ready.jpg" alt="Student readiness screen">`;
+ const cards=document.createElement('div');cards.className='arena-pdf-projects';
+ cards.innerHTML=projects.map((p,i)=>`<article><div class="arena-pdf-kicker">${escape(p.category)} · ${escape(p.status)}</div><h3>${escape(p.title)}</h3><p>${escape(p.text)}</p><div class="arena-pdf-note">${escape(p.note)}</div></article>`).join('');
+ feature.replaceWith(summary);secondary.replaceWith(cards);
+ const tag=lab.querySelector('.sheet-tag');if(tag)tag.textContent='07 / PROJECTS & EXPERIMENTS';
+ const lead=lab.querySelector('.sheet-lead');if(lead)lead.textContent='Applied data projects, digital tools and ongoing experiments.';
+ const note=lab.querySelector('.pdf-project-disclaimer');if(note)note.textContent='Classroom implementation is documented for Live Quiz Arena; other projects retain their respective development stages.';
+ const link=document.createElement('a');link.className='link arena-pdf-teach-link';link.href=url;link.textContent='Interactive Learning · Live Quiz Arena ↗';courses.append(link);
+})();

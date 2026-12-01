@@ -273,3 +273,25 @@
  #portfolio-print-root #pdf-contact .pdf-hybrid-platform small{font-size:9.5px;color:#d3eaf6;line-height:1.35;overflow-wrap:anywhere;}
  #portfolio-print-root #pdf-contact .pdf-hybrid-social{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;}
 }
+
+
+/* U_ARENA_ORGANIC_V22 — preserve existing 8-page print deck */
+@media print {
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature,#portfolio-print-root #pdf-projectlab .arena-pdf-projects>article{box-sizing:border-box;break-inside:avoid;border:1px solid #d0e4ef;border-top:3px solid #59c3d5;border-radius:15px 29px 15px 15px;background:radial-gradient(ellipse at 95% 90%,#c9f6e2,transparent 68%),linear-gradient(135deg,#fff,#eaf4ff);padding:13px 15px;color:#153e65;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:center;margin:9px 0 12px}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature img{width:100%;max-height:38mm;object-fit:contain;border-radius:10px;background:#0c1526}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-kicker{font-size:9px;font-weight:850;letter-spacing:.05em;color:#226e91;line-height:1.4}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature h3{font-size:20px;line-height:1.18;margin:6px 0;color:#13375e}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature h3 em{font-style:normal;color:#188b8b}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature p{font-size:11px;line-height:1.45;margin:4px 0;color:#426e85}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-feature a{display:inline-block;font-size:10px;font-weight:800;color:#165e9a;margin-top:4px;text-decoration:none}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects>article{display:flex;flex-direction:column;min-width:0;border-top-color:#7c86ff;min-height:46mm;padding:11px 13px}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects>article:nth-child(2){border-top-color:#34a7b7}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects>article:nth-child(3){border-top-color:#30b892}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects h3{font-size:16px;line-height:1.22;color:#153e65;margin:8px 0}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-projects p{font-size:10.5px;line-height:1.45;color:#4f7288;margin:0 0 10px}
+ #portfolio-print-root #pdf-projectlab .arena-pdf-note{font-size:10px;line-height:1.4;margin-top:auto;padding:7px 8px;border-left:2px solid #45b1b6;border-radius:0 9px 9px 0;background:#e3f3f4;color:#4c7388}
+ #portfolio-print-root #pdf-projectlab .pdf-project-disclaimer{font-size:9px!important;margin:8px 0 0!important}
+ #portfolio-print-root #pdf-teaching .arena-pdf-teach-link{font-size:9px!important;line-height:1.25!important}
+}
